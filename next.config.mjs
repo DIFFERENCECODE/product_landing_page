@@ -13,6 +13,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/coaching', destination: '/eos', permanent: true },
+      // Circle of Life: Eric's interactive model, a static page in public/ (2026-12-13).
+      { source: '/circle-of-life', destination: '/circle-of-life.html', permanent: false },
     ];
   },
 
