@@ -40,7 +40,7 @@ import { breadcrumbLd, serviceLd } from '@/lib/seo';
 
 const PAGE_TITLE = 'The KRAFT test: insulin response testing in the UK | Meterbolic';
 const PAGE_DESCRIPTION =
-  'The KRAFT test measures your insulin response to a glucose challenge and shows insulin resistance years before glucose tests. Clinic or home kit by appointment.';
+  'The KRAFT test measures how your insulin responds to a glucose drink over several hours. Clinic or home kit by appointment.';
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -100,9 +100,9 @@ const EXPLAINER = [
   },
   {
     icon: ShieldCheck,
-    title: 'Clinical-grade analysis',
+    title: 'How your sample is analysed',
     body:
-      'Run on Meterbolic’s proprietary lateral-flow analyser, CE-IVD marked and manufactured in an FDA-approved facility. Results are reviewed before they reach you.',
+      'Run on Meterbolic’s proprietary lateral-flow analyser. Results are reviewed before they reach you.',
   },
 ] as const;
 

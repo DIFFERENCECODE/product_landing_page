@@ -2561,7 +2561,7 @@ function ObjectionsSection() {
   const items = [
     {
       q: 'How accurate is the meter?',
-      a: 'The BF-102 is a CE-marked clinical-grade lipid meter. But the real value of Meo is in the trend across hundreds of your own readings — small per-reading variance washes out in the pattern.',
+      a: 'The BF-102 is a CE-marked lipid meter. But the real value of Meo is in the trend across hundreds of your own readings — small per-reading variance washes out in the pattern.',
     },
     {
       q: 'Is it hard to use?',
@@ -2992,7 +2992,7 @@ export function Footer({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Download MEO AI on the App Store"
+              aria-label="Download Meo AI on the App Store"
               className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg hover:underline"
               style={{ color: C.fg, border: `1px solid ${C.border}` }}
             >
@@ -3002,7 +3002,7 @@ export function Footer({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Download MEO AI on Google Play"
+              aria-label="Download Meo AI on Google Play"
               className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg hover:underline"
               style={{ color: C.fg, border: `1px solid ${C.border}` }}
             >

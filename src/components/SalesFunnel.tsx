@@ -178,7 +178,7 @@ const FAQ = [
   },
   {
     q: 'Is this a medical device?',
-    a: 'The lipid meter is a CE-marked clinical-grade instrument. Meo as a whole is a wellness and monitoring system — it does not diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional for medical advice.',
+    a: 'The lipid meter is a CE-marked instrument. Meo as a whole is a wellness and monitoring system — it does not diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional for medical advice.',
   },
   {
     q: 'What if it doesn’t work for me?',
@@ -754,7 +754,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
               <li>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/30484738/" target="_blank" rel="noopener noreferrer" className="underline hover:text-white" style={{ color: C.muted }}>Araújo, Cai &amp; Stevens (2019), <em>Metabolic Syndrome and Related Disorders</em></a>{' '}— prevalence of optimal metabolic health in US adults (NHANES 2009-2016).
               </li>
-              <li>BF-102 device specification — CE-marked clinical-grade lipid meter.</li>
+              <li>BF-102 device specification — CE-marked lipid meter.</li>
             </ol>
           </div>
         </section>

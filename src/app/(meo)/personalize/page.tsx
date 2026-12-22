@@ -522,7 +522,7 @@ export default function PersonalizePage() {
               <textarea
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Paste your Kraft test results, biomarker values, or any measurement data here. The AI will figure out the structure."
+                placeholder="Paste your KRAFT test results, biomarker values, or any measurement data here. The AI will figure out the structure."
                 rows={14}
                 className="w-full rounded-xl p-4 text-sm font-mono resize-y outline-none transition-colors"
                 style={{
