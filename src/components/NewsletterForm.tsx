@@ -74,9 +74,9 @@ export function NewsletterSection() {
         className="py-6 sm:py-8 px-5 sm:px-6"
         style={{ background: C.bgDeep, borderTop: `1px solid ${C.border}` }}
       >
-        <div className="max-w-3xl mx-auto flex items-center justify-center gap-3 text-sm" style={{ color: C.muted }}>
+        <div className="max-w-6xl mx-auto flex items-center justify-center gap-3 text-sm" style={{ color: C.muted }}>
           <Check className="h-4 w-4 flex-shrink-0" style={{ color: C.primary }} />
-          <span>You&apos;re subscribed — thanks for being on the list.</span>
+          <span>You&rsquo;re subscribed — thanks for being on the list.</span>
         </div>
       </section>
     );
@@ -88,7 +88,7 @@ export function NewsletterSection() {
       className="py-14 sm:py-20 px-5 sm:px-6"
       style={{ background: C.bgDeep, borderTop: `1px solid ${C.border}` }}
     >
-      <div className="max-w-3xl mx-auto text-center">
+      <div className="max-w-6xl mx-auto text-center">
         <div
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-5"
           style={{ background: C.pill, color: C.pillFg }}
@@ -103,12 +103,12 @@ export function NewsletterSection() {
           Not ready to buy? Take two things on us.
         </h2>
         <p className="text-base mb-8 max-w-xl mx-auto" style={{ color: C.muted }}>
-          Join the Meo newsletter — instant access to a free book extract and the world&apos;s
+          Join the Meo newsletter — instant access to a free book extract and the world&rsquo;s
           only Metabolic Conversational AI. No spam, ever.
         </p>
 
         {/* Lead magnets — branded cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 max-w-2xl mx-auto text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-left">
           <div
             className="flex gap-4 rounded-xl p-4"
             style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${C.border}` }}
@@ -159,7 +159,7 @@ export function NewsletterSection() {
                 Conversational AI
               </p>
               <p className="text-xs mt-1 leading-snug" style={{ color: C.muted }}>
-                The world&apos;s only Metabolic Conversational AI — plain-English answers.
+                The world&rsquo;s only Metabolic Conversational AI — plain-English answers.
               </p>
             </div>
           </div>
@@ -175,7 +175,7 @@ export function NewsletterSection() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-3 max-w-2xl mx-auto"
+            className="flex flex-col gap-3"
           >
             <input
               type="text"

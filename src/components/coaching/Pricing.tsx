@@ -17,7 +17,7 @@
 //
 // The programme DATA (names, prices, includes) is NOT defined here —
 // it lives in lib/programmes.ts, the single source of truth that
-// /checkout, /pricing, the homepage tier card and /a/EoS also render
+// /checkout, /pricing, the homepage tier card and /a/Eos also render
 // from, so no two surfaces can quote different prices. This file is
 // presentation only: if you are tempted to type a price into it, the
 // number belongs in programmes.ts instead.
@@ -49,7 +49,7 @@ const TIERS = EOS_PROGRAMMES;
 export default function Pricing() {
   return (
     <section id="pricing" className="scroll-mt-24 px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bg }}>
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <p
           className="text-xs font-semibold tracking-wide mb-3 text-center"
           style={{ color: C.pillFg }}

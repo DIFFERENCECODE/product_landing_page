@@ -10,7 +10,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowLeft,
-  ArrowRight,
   Activity,
   Brain,
   BarChart2,
@@ -19,12 +18,48 @@ import {
 } from 'lucide-react';
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
+import { FaqSection } from '@/components/FaqSection';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd, webPageLd } from '@/lib/seo';
+
+const PAGE_TITLE = 'How Meo works: test at home, AI reads it, track the trend | Meterbolic';
+const PAGE_DESCRIPTION =
+  'How Meo works: test insulin response, glucose and lipids at home, Meo AI explains each reading in plain English, and a Biological Age Score tracks the trend.';
 
 export const metadata: Metadata = {
-  title: 'How Meo works',
-  description:
-    'A finger-prick draws six metabolic markers. Meo AI interprets every reading in plain English. Your Biological Age Score updates with every test. Here is the full loop.',
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: '/how-it-works' },
+  openGraph: { type: 'website', url: '/how-it-works', siteName: 'Meterbolic', locale: 'en_GB', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
+
+const HIW_FAQ = [
+  {
+    q: 'Do I need to fast before a Meo reading?',
+    a: 'No. European guidance accepts non-fasting lipid profiles for most purposes. What matters is consistency: take readings at the same time of day under the same conditions, so the trend reflects you and not your lunch.',
+  },
+  {
+    q: 'How accurate is the home lipid meter?',
+    a: 'The meter is CE-marked and registered for home use in the UK and EU. Any single reading carries some variance, which is why Meo is built around repeated readings: per-reading noise washes out and the trend becomes clear.',
+  },
+  {
+    q: 'What is the Biological Age Score?',
+    a: 'A composite wellness score derived from your lipid panel together with your age, sex, weight, height and waist. It is not a diagnosis; it is a way to see whether your numbers are moving in the right direction over weeks and months.',
+  },
+  {
+    q: 'Does Meo diagnose anything?',
+    a: 'No. Meo measures and interprets; it does not diagnose, treat or prevent any condition. If a reading looks concerning, Meo says so plainly and points you to your GP or clinician, who remain responsible for diagnosis and treatment.',
+  },
+  {
+    q: 'How often should I test?',
+    a: 'Weekly works well for most people. Six matched readings are the shortest window that counts as a trend, so give it six weeks before judging a change.',
+  },
+  {
+    q: 'Which app do I use?',
+    a: 'Meo runs on the web at meo.meterbolic.com and as the Meo AI app on iPhone and Android. Readings, trends and the AI assistant are the same wherever you sign in, and a clinician you choose can follow along in the Practitioner Portal.',
+  },
+] as const;
 
 const STEPS = [
   {
@@ -32,7 +67,7 @@ const STEPS = [
     icon: Activity,
     title: 'Test at home',
     body:
-      'A finger-prick onto a strip. The Digital Lipid Meter reads Total Cholesterol, HDL, LDL, Triglycerides, the TC/HDL ratio, and a Kraft-style insulin response. Three minutes, no clinic, no fasting morning.',
+      'Test at home with the tool that fits the question. A finger-prick onto a strip reads Total Cholesterol, HDL, LDL, Triglycerides and the TC/HDL ratio in three minutes. A continuous sensor follows glucose, and the KRAFT Test maps your insulin response.',
   },
   {
     n: 2,
@@ -51,11 +86,11 @@ const STEPS = [
 ] as const;
 
 const MARKERS = [
-  { abbr: 'TC', label: 'Total Cholesterol — overall lipid load' },
-  { abbr: 'HDL', label: 'Protective cholesterol' },
-  { abbr: 'LDL', label: 'Atherogenic cholesterol' },
-  { abbr: 'TG', label: 'Triglycerides — blood fat from diet & liver' },
-  { abbr: 'TG:HDL', label: 'Insulin-resistance marker' },
+  { abbr: 'Insulin', label: 'The KRAFT curve — how hard your insulin is working' },
+  { abbr: 'Glucose', label: 'Finger-prick or continuous sensor readings' },
+  { abbr: 'Lipids', label: 'Total, HDL and LDL cholesterol, and Triglycerides' },
+  { abbr: 'TG:HDL', label: 'Insulin-resistance marker from the lipid panel' },
+  { abbr: 'Body', label: 'Waist, weight and a visceral fat estimate' },
   { abbr: 'BAS', label: 'Biological Age Score — your composite metric' },
 ] as const;
 
@@ -68,18 +103,19 @@ const WHY = [
   {
     title: 'Your baseline, not the median',
     body:
-      "A standard panel benchmarks you against the median 50-year-old. Meo benchmarks every reading against YOUR own previous readings — what's normal for you, what's not.",
+      "A standard panel benchmarks you against the median 50-year-old. Meo benchmarks every reading against YOUR own previous readings — what’s normal for you, what’s not.",
   },
   {
     title: 'Pattern detection across context',
     body:
-      'Meo AI cross-references your lipid trends with anything else you log — sleep, steps, diet, travel, stress. It flags when LDL drifts in step with a sleep collapse or a restaurant-heavy week, before either reading looks alarming on its own.',
+      'Meo AI cross-references your trends with anything else you log — sleep, steps, diet, travel, stress. It flags when LDL drifts in step with a sleep collapse or a restaurant-heavy week, before either reading looks alarming on its own.',
   },
 ] as const;
 
 export default function HowItWorksPage() {
   return (
     <main className="min-h-screen flex flex-col" style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={[breadcrumbLd([{ name: 'How it works', path: '/how-it-works' }]), webPageLd('WebPage', 'How Meo works', PAGE_DESCRIPTION, '/how-it-works')]} />
       <Navbar />
       <div className="px-5 sm:px-6 pt-20">
         <Link
@@ -109,13 +145,15 @@ export default function HowItWorksPage() {
           A finger-prick. <span style={{ color: C.primary }}>AI interpretation.</span> A score that tracks over time.
         </h1>
         <p className="text-base sm:text-lg max-w-2xl mx-auto" style={{ color: C.muted }}>
-          The full loop, end to end — what you do, what you get back, and why the trend matters more than any single number.
+          Meo is an at-home metabolic testing system: a finger-prick reading, an AI that explains it in
+          plain English, and a score that tracks the trend. We measure and interpret; your GP or
+          clinician diagnoses. Here is the full loop, end to end.
         </p>
       </section>
 
       {/* 3-step process */}
       <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3 text-center" style={{ color: C.pillFg }}>
             The 3-step loop
           </p>
@@ -159,7 +197,7 @@ export default function HowItWorksPage() {
 
       {/* What Meo measures */}
       <section className="px-5 sm:px-6 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3 text-center" style={{ color: C.pillFg }}>
             One drop of blood
           </p>
@@ -167,10 +205,10 @@ export default function HowItWorksPage() {
             className="font-extrabold mb-3 text-center leading-tight"
             style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 38px)', textWrap: 'balance' }}
           >
-            Six markers, every reading.
+            What Meo reads.
           </h2>
           <p className="text-center text-base mb-12 max-w-2xl mx-auto" style={{ color: C.muted }}>
-            Lab-grade accuracy from one finger-prick — every test gives Meo enough signal to update your full metabolic picture.
+            Every test you log gives Meo more signal to update your full metabolic picture.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {MARKERS.map((m) => (
@@ -196,7 +234,7 @@ export default function HowItWorksPage() {
 
       {/* Why this beats annual blood draws */}
       <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3 text-center" style={{ color: C.pillFg }}>
             Why this matters
           </p>
@@ -204,7 +242,7 @@ export default function HowItWorksPage() {
             className="font-extrabold mb-12 text-center leading-tight"
             style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 38px)', textWrap: 'balance' }}
           >
-            What an annual blood draw <span style={{ color: C.primary }}>can&apos;t do</span>.
+            What an annual blood draw <span style={{ color: C.primary }}>can&rsquo;t do</span>.
           </h2>
           <div className="space-y-5">
             {WHY.map((w) => (
@@ -233,7 +271,7 @@ export default function HowItWorksPage() {
         <div className="max-w-3xl mx-auto text-center">
           <Quote className="h-6 w-6 mx-auto mb-5" style={{ color: C.primary }} aria-hidden />
           <p className="text-lg sm:text-xl italic mb-4 leading-relaxed" style={{ color: C.fg, fontFamily: FONT_SERIF }}>
-            &ldquo;My ratios have improved for 11 weeks straight. It&apos;s not the device — it&apos;s finally seeing what I&apos;m doing.&rdquo;
+            &ldquo;My ratios have improved for 11 weeks straight. It&rsquo;s not the device — it&rsquo;s finally seeing what I&rsquo;m doing.&rdquo;
           </p>
           <p className="text-sm font-semibold" style={{ color: C.pillFg }}>
             — Marcus T., Manchester (beta tester)
@@ -241,36 +279,9 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-5 sm:px-6 py-20 text-center" style={{ background: C.bgDeep }}>
-        <div className="max-w-2xl mx-auto">
-          <h2
-            className="font-extrabold mb-4 leading-tight"
-            style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 40px)', textWrap: 'balance' }}
-          >
-            Start your <span style={{ color: C.primary }}>own loop</span>.
-          </h2>
-          <p className="text-base mb-8" style={{ color: C.muted }}>
-            Six months of weekly readings is enough for the trend to be visible — and yours to act on.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href="/checkout"
-              className="inline-flex items-center justify-center gap-2 rounded-xl font-semibold px-10 py-4 text-base transition-opacity hover:opacity-90"
-              style={{ background: C.primary, color: C.primaryFg }}
-            >
-              Get Meo · £149 <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/pricing"
-              className="text-sm hover:underline"
-              style={{ color: C.muted }}
-            >
-              or compare plans
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FaqSection items={HIW_FAQ} eyebrow="Questions people ask" />
+
+      {/* Closing CTA removed 2026-12-02: purchasing lives on shop.meterbolic.com (linked from the nav and footer). */}
 
       <Footer />
     </main>

@@ -20,7 +20,7 @@ const START_BODY = encodeURIComponent(
 export default function CtaClosing() {
   return (
     <section className="px-5 sm:px-6 py-20 text-center" style={{ background: C.bgDeep }}>
-      <div className="max-w-2xl mx-auto flex flex-col items-center">
+      <div className="max-w-6xl mx-auto flex flex-col items-center">
         <a
           href={`mailto:${ENQUIRY_EMAIL}?subject=${START_SUBJECT}&body=${START_BODY}`}
           aria-label="Email us to start your metabolic coaching programme"

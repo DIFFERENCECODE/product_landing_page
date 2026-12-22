@@ -1,5 +1,7 @@
 'use client';
 
+import { SHOP_URL, MEO_APP_URL, PORTAL_URL, APP_STORE_URL, PLAY_STORE_URL } from '@/lib/siteLinks';
+
 /**
  * Meo — Metabolic Intelligence System · funnel landing page.
  *
@@ -70,6 +72,7 @@ import {
 } from '@/lib/kitProducts';
 import { BioAgeDial, KraftCurve, EbookCover, LipidDroplet } from './Visuals';
 import { C } from '@/lib/design-tokens';
+import { DEVICE_PRODUCTS } from '@/lib/deviceProducts';
 import { DEFAULT_COACH_OFFER } from '@/lib/affiliates';
 import { ICO } from '@/lib/trust';
 import { PeopleCarousel } from './PeopleCarousel';
@@ -172,7 +175,7 @@ function SectionHeader({
 // Nav and footer are rendered on affiliate pages too, and they were the
 // last hole in funnel isolation: a Fiori visitor could click "Pricing"
 // and land on the unattributed consumer ladder, which sells Meo Coached
-// with EoS's Dr Arup Sen. Attribution was dropped in the same click.
+// with Eos's Dr Arup Sen. Attribution was dropped in the same click.
 //
 // Two rules, applied together:
 //   1. HIDE the destinations that carry another partner's offer or the
@@ -190,10 +193,11 @@ export interface ChromeAffiliate {
 }
 
 // Funnel isolation: destinations that must not appear inside another
-// affiliate's chrome. `/coaching` is EoS's own programme offer (see
+// affiliate's chrome. `/coaching` is Eos's own programme offer (see
 // lib/programmes.ts) — surfacing it inside, say, the Fiori funnel would
 // sell one partner's programme off another partner's traffic.
-const AFFILIATE_HIDDEN_PATHS = new Set(['/', '/pricing', '/partners', '/coaching']);
+// The shop is hidden inside affiliate funnels like the other unattributed exits.
+const AFFILIATE_HIDDEN_PATHS = new Set(['/', '/pricing', '/partners', '/coaching', '/personal-health', '/personal-health#meo-care', '/partner-with-us', SHOP_URL]);
 
 function attributed(href: string, aff?: ChromeAffiliate | null): string {
   if (!aff || !href.startsWith('/')) return href;
@@ -210,17 +214,29 @@ function chromeHome(aff?: ChromeAffiliate | null): string {
   return aff ? attributed(`/a/${aff.slug}`, aff) : '/';
 }
 
+type NavLeaf = { label: string; href: string; hint?: string; img?: string };
+type NavColumn = { heading: string; items: NavLeaf[] };
+// `columns` turns a group into a full-width mega panel on desktop;
+// `items` stays the flat list the mobile drawer and affiliate nav use.
+type NavGroup = { label: string; href?: string; items: NavLeaf[]; columns?: NavColumn[]; feature?: NavLeaf & { cta: string } };
+type NavEntry = NavLeaf | NavGroup;
+function isNavGroup(e: NavEntry): e is NavGroup {
+  return 'items' in e;
+}
+
 export function Navbar({ affiliate }: { affiliate?: ChromeAffiliate | null } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Which desktop dropdown is open (by group label), if any.
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  // Which group is expanded in the mobile drawer.
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // Trigger the blurred dark backdrop almost immediately on scroll
-    // so the nav text always sits on a legible background. Previous
-    // 0.8 × viewport-height threshold left the bar transparent through
-    // most of the hero, where content behind it kept changing colour
-    // and the white nav links became hard to read.
+    // so the nav text always sits on a legible background.
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -232,47 +248,221 @@ export function Navbar({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
     if (menuOpen) {
       const prev = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      return () => { document.body.style.overflow = prev; };
+      const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+      document.addEventListener('keydown', onKey);
+      return () => {
+        document.body.style.overflow = prev;
+        document.removeEventListener('keydown', onKey);
+      };
     }
   }, [menuOpen]);
 
-  // Real routes. Anchor links (#tiers, #faq) only work when the user
-  // is on /, so the global nav now points at full pages — every link
-  // resolves the same way from anywhere on the site.
-  const baseLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'How it works', href: '/how-it-works' },
-    // Coaching outranks the KRAFT Test: it is the revenue priority.
-    { label: 'Coaching', href: '/coaching' },
-    { label: 'KRAFT Test', href: '/kraft-test' },
-    { label: 'Services', href: '/services' },
-    { label: 'Partners', href: '/partners' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Chat', href: '/chat' },
+  // Any navigation closes whatever is open.
+  useEffect(() => {
+    setOpenGroup(null);
+    setMenuOpen(false);
+  }, [pathname]);
+
+  // Escape or a click outside the bar closes an open dropdown.
+  useEffect(() => {
+    if (!openGroup) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenGroup(null); };
+    const onDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenGroup(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onDown);
+    };
+  }, [openGroup]);
+
+  // The site map, grouped so the bar stays readable: five top-level
+  // entries instead of eleven. Every destination is a real route (or an
+  // external home: shop, app, portal), so it resolves from any page.
+  // Five categories (blueprint v1.0, Dec 2026). Each label links to its
+  // overview page; the chevron beside it opens the panel. Only launched
+  // pages are listed.
+  const group = (label: string, href: string, columns: NavColumn[], feature: NavLeaf & { cta: string }): NavGroup => ({
+    label,
+    href,
+    columns,
+    feature,
+    items: columns.flatMap((c) => c.items),
+  });
+  const deviceLeaf = (slug: string, label: string): NavLeaf => {
+    const d = DEVICE_PRODUCTS.find((x) => x.slug === slug)!;
+    return { label, href: `/products/${d.slug}`, hint: d.navHint, img: d.images[0].src };
+  };
+  const baseNav: NavEntry[] = [
+    group(
+      'Solutions',
+      '/solutions',
+      [
+        {
+          heading: 'For care delivery',
+          items: [
+            { label: 'Clinical automation', href: '/solutions/clinical-automation', hint: 'Onboarding, review and follow-up' },
+            { label: 'Meo Care', href: '/personal-health#meo-care', hint: 'Meo inside your practice' },
+            { label: 'Healthcare AI', href: '/solutions/healthcare-ai', hint: 'Insights with human review' },
+          ],
+        },
+        {
+          heading: 'For organisations',
+          items: [
+            { label: 'Connected health', href: '/solutions/connected-health', hint: 'Devices, data and people' },
+            { label: 'Enterprise solutions', href: '/solutions/enterprise', hint: 'Configurable, governed deployments' },
+            { label: 'Industries', href: '/industries', hint: 'Who we help' },
+          ],
+        },
+      ],
+      { label: 'For clinics', href: '/solutions', hint: 'See how patient workflows connect.', cta: 'Explore solutions' },
+    ),
+    group(
+      'Development',
+      '/development',
+      [
+        {
+          heading: 'Build',
+          items: [
+            { label: 'Custom medical software', href: '/development#medical-software', hint: 'Portals, dashboards, platforms' },
+            { label: 'Mobile & web apps', href: '/development#mobile-web-apps', hint: 'iOS, Android and web' },
+            { label: 'AI & data engineering', href: '/development#ai-data', hint: 'Pipelines and assistive AI' },
+          ],
+        },
+        {
+          heading: 'Connect',
+          items: [
+            { label: 'Device integration', href: '/development#device-integration', hint: 'SDKs, APIs and Bluetooth' },
+            { label: 'API & interoperability', href: '/development#interoperability', hint: 'EHR and CRM integration' },
+            { label: 'Security & cloud engineering', href: '/development#security-cloud', hint: 'Architecture and delivery' },
+          ],
+        },
+      ],
+      { label: 'From concept to deployment.', href: '/partner-with-us?interest=development', hint: 'Tell us about the product you want to build.', cta: 'Discuss a project' },
+    ),
+    group(
+      'White Label',
+      '/white-label',
+      [
+        {
+          heading: 'Portfolio',
+          items: [
+            { label: 'CGM applications', href: '/white-label/cgm', hint: 'Continuous Glucose Monitor' },
+            { label: 'CLM applications', href: '/white-label/clm', hint: 'Continuous Lactate Meter' },
+            { label: 'Metabolic platform', href: '/white-label/metabolic-health', hint: 'Multi-biomarker platform' },
+          ],
+        },
+        {
+          heading: 'Deployment',
+          items: [
+            { label: 'Practitioner portal', href: '/white-label/practitioner', hint: 'A branded platform for your practice' },
+            { label: 'Branding & deployment', href: '/white-label#deployment', hint: 'Co-brand, tenant or dedicated build' },
+            { label: 'Integration options', href: '/white-label#layers', hint: 'What we agree with each partner' },
+          ],
+        },
+      ],
+      { label: 'Your brand. Our technology.', href: '/partner-with-us?interest=white-label', hint: 'See what a branded experience could look like.', cta: 'Request white-label demo' },
+    ),
+    group(
+      'Products',
+      '/personal-health',
+      [
+        {
+          heading: 'Devices',
+          items: [
+            deviceLeaf('lipid-meter', 'Digital Lipid Meter'),
+            deviceLeaf('cgm', 'Continuous Glucose Monitor'),
+            deviceLeaf('clm', 'Continuous Lactate Meter'),
+            deviceLeaf('hydration-pod', 'Hydration Pod'),
+            { label: 'All devices', href: '/devices', hint: 'The whole line-up, in 3D' },
+          ],
+        },
+        {
+          heading: 'Meo',
+          items: [
+            { label: 'Meo AI', href: '/app', hint: 'Features, web, iPhone, Android' },
+            { label: 'Meo Care', href: '/personal-health#meo-care', hint: 'For clinics and practitioners' },
+            { label: 'How it works', href: '/how-it-works', hint: 'Test, interpret, track' },
+            { label: 'Pricing', href: '/pricing', hint: 'Plans and offers' },
+          ],
+        },
+        {
+          heading: 'Testing & coaching',
+          items: [
+            { label: 'KRAFT Test', href: '/kraft-test', hint: 'Your insulin curve, measured' },
+            { label: 'Coaching', href: '/coaching', hint: 'Programmes with Eos Longevity' },
+            { label: 'Services', href: '/services', hint: 'What you get with Meo' },
+          ],
+        },
+      ],
+      { label: 'For individuals', href: SHOP_URL, hint: 'Understand your metabolic health.', cta: 'Visit shop' },
+    ),
+    group(
+      'Company',
+      '/about',
+      [
+        {
+          heading: 'Company',
+          items: [
+            { label: 'About us', href: '/about', hint: 'Mission, science, story' },
+            { label: 'Team & advisors', href: '/about#team', hint: 'The people behind Meterbolic' },
+            { label: 'Science & research', href: '/research', hint: 'Meterbolic Research' },
+          ],
+        },
+        {
+          heading: 'More',
+          items: [
+            { label: 'Partners', href: '/partners', hint: 'Clinics, coaches, insurers' },
+            { label: 'Insights / Blog', href: '/blog', hint: 'Plain-English explainers' },
+            { label: 'Trust & security', href: '/trust', hint: 'How we protect your data' },
+          ],
+        },
+      ],
+      { label: 'Built on healthcare expertise.', href: '/partner-with-us', hint: 'Talk to the team behind Meo.', cta: 'Contact us' },
+    ),
   ];
 
   // Inside an affiliate funnel: drop the rival/unattributed
-  // destinations, put the affiliate's own plans in their place, and
-  // stamp attribution on everything that remains.
-  const links = affiliate
+  // destinations (empty groups vanish), put the affiliate's own plans
+  // in their place, and stamp attribution on everything that remains.
+  const scopeLeaf = (l: NavLeaf): NavLeaf => ({ ...l, href: attributed(l.href, affiliate) });
+  const nav: NavEntry[] = affiliate
     ? [
-        { label: affiliate.name, href: `/a/${affiliate.slug}` },
-        ...baseLinks.filter((l) => !AFFILIATE_HIDDEN_PATHS.has(l.href)),
-        { label: 'Plans', href: `/a/${affiliate.slug}#tiers` },
-      ].map((l) => ({ ...l, href: attributed(l.href, affiliate) }))
-    : baseLinks;
+        { label: affiliate.name, href: attributed(`/a/${affiliate.slug}`, affiliate) },
+        ...baseNav.flatMap<NavEntry>((e) => {
+          if (isNavGroup(e)) {
+            const items = e.items.filter((l) => !AFFILIATE_HIDDEN_PATHS.has(l.href)).map(scopeLeaf);
+            return items.length ? [{ label: e.label, items }] : [];
+          }
+          return AFFILIATE_HIDDEN_PATHS.has(e.href) ? [] : [scopeLeaf(e)];
+        }),
+        { label: 'Plans', href: attributed(`/a/${affiliate.slug}#tiers`, affiliate) },
+      ]
+    : baseNav;
 
   // Match exact for "/" so it doesn't light up on every page; prefix-
-  // match for nested routes (e.g. /how-it-works/anything still counts).
+  // match for nested routes (e.g. /blog/anything still counts).
   const isActive = (href: string) => {
     const path = href.split('?')[0].split('#')[0];
     return path === '/' ? pathname === '/' : pathname === path || pathname?.startsWith(path + '/');
   };
+  const groupActive = (g: NavGroup) => g.items.some((l) => isActive(l.href));
+
+  const underline = (
+    <motion.span
+      layoutId="nav-active-underline"
+      className="absolute left-2 right-2 -bottom-0.5 h-0.5 rounded-full"
+      style={{ background: C.primary, boxShadow: `0 0 12px ${C.primary}` }}
+      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+    />
+  );
 
   return (
     <>
       <nav
+        ref={navRef}
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 transition-all duration-300"
         style={{
           background: scrolled ? 'rgba(20,55,48,0.88)' : 'transparent',
@@ -281,10 +471,6 @@ export function Navbar({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
           borderBottom: scrolled ? `1px solid ${C.border}` : '1px solid transparent',
         }}
       >
-        {/* shrink-0 on both outer children (this and the CTA cluster) plus
-            min-w-0 on the link row: without them the 9-item link row
-            refuses to shrink, pushes past its track and the "Meo" pill
-            renders on top of the first nav link. */}
         <Link href={chromeHome(affiliate)} className="flex items-center gap-2.5 shrink-0" aria-label="Meo by Meterbolic — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -294,67 +480,235 @@ export function Navbar({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
             style={{ display: 'block' }}
           />
           <span
-            className="text-xs px-2 py-0.5 rounded-full font-semibold tracking-wide"
+            className="hidden min-[400px]:inline-block text-xs px-2 py-0.5 rounded-full font-semibold tracking-wide"
             style={{ background: C.pill, color: C.pillFg, border: `1px solid ${C.primary}40` }}
           >
             Meo
           </span>
         </Link>
 
-        {/* xl, not lg: at 1024–1279px nine links at 21px no longer fit
-            beside the logo and the CTAs. Below xl the drawer carries
-            them, which is also what a zoomed-in browser lands on. */}
+        {/* Five entries fit from lg (1024px) up; below that the drawer
+            carries everything, including each group's items. */}
         <div className="hidden xl:flex items-center gap-1 min-w-0">
-          {links.map((l) => {
-            const active = isActive(l.href);
+          {nav.map((entry) => {
+            if (!isNavGroup(entry)) {
+              const active = isActive(entry.href);
+              return (
+                <Link
+                  key={entry.label}
+                  href={entry.href}
+                  aria-current={active ? 'page' : undefined}
+                  className="relative whitespace-nowrap text-[17px] 2xl:text-[19px] px-3 py-2 rounded-lg transition-colors hover:bg-white/5"
+                  style={{ color: active ? C.primary : C.fg, fontWeight: active ? 600 : 400 }}
+                >
+                  {entry.label}
+                  {active && underline}
+                </Link>
+              );
+            }
+            const active = groupActive(entry);
+            const open = openGroup === entry.label;
             return (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={active ? 'page' : undefined}
-                className="relative whitespace-nowrap text-[17px] 2xl:text-[21px] px-2.5 2xl:px-3 py-2 rounded-lg transition-colors hover:bg-white/5"
-                style={{
-                  color: active ? C.primary : C.fg,
-                  fontWeight: active ? 600 : 400,
-                }}
+              <div
+                key={entry.label}
+                className={entry.columns ? 'static' : 'relative'}
+                onMouseEnter={() => setOpenGroup(entry.label)}
+                onMouseLeave={() => setOpenGroup((g) => (g === entry.label ? null : g))}
               >
-                {l.label}
-                {active && (
-                  <motion.span
-                    layoutId="nav-active-underline"
-                    className="absolute left-2 right-2 -bottom-0.5 h-0.5 rounded-full"
-                    style={{
-                      background: C.primary,
-                      boxShadow: `0 0 12px ${C.primary}`,
-                    }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </Link>
+                <span className="relative inline-flex items-center">
+                  {entry.href ? (
+                    <Link
+                      href={entry.href}
+                      aria-current={isActive(entry.href) ? 'page' : undefined}
+                      className="whitespace-nowrap text-[16px] 2xl:text-[18px] pl-3 pr-1 py-2 rounded-lg transition-colors hover:bg-white/5"
+                      style={{ color: active ? C.primary : C.fg, fontWeight: active ? 600 : 400 }}
+                    >
+                      {entry.label}
+                    </Link>
+                  ) : (
+                    <span
+                      className="whitespace-nowrap text-[16px] 2xl:text-[18px] pl-3 pr-1 py-2"
+                      style={{ color: active ? C.primary : C.fg, fontWeight: active ? 600 : 400 }}
+                    >
+                      {entry.label}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={open}
+                    aria-label={`${open ? 'Close' : 'Open'} ${entry.label} menu`}
+                    onClick={() => setOpenGroup(open ? null : entry.label)}
+                    className="inline-flex items-center justify-center w-8 h-9 rounded-lg transition-colors hover:bg-white/5"
+                    style={{ color: active ? C.primary : C.fg }}
+                  >
+                    <ChevronDown
+                      className="h-4 w-4 transition-transform"
+                      style={{ transform: open ? 'rotate(180deg)' : 'none', opacity: 0.8 }}
+                      aria-hidden
+                    />
+                  </button>
+                  {active && underline}
+                </span>
+                <AnimatePresence>
+                  {open && entry.columns && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 right-0 top-full -mt-4 pt-4 px-5 sm:px-6 z-50"
+                      role="menu"
+                      aria-label={entry.label}
+                    >
+                      <div
+                        className="max-w-6xl mx-auto rounded-2xl p-6 shadow-2xl grid gap-6"
+                        style={{
+                          gridTemplateColumns: `${entry.columns.map((c, i) => (i === 0 && c.items.some((l) => l.img) ? '1.5fr' : '1fr')).join(' ')}${entry.feature ? ' 1.15fr' : ''}`,
+                          background: 'rgba(16,46,40,0.98)',
+                          border: `1px solid ${C.border}`,
+                          backdropFilter: 'blur(14px)',
+                          WebkitBackdropFilter: 'blur(14px)',
+                        }}
+                      >
+                        {entry.columns.map((col) => (
+                          <div key={col.heading} className="min-w-0">
+                            <p className="text-[11px] font-semibold tracking-widest uppercase mb-2 px-3" style={{ color: C.pillFg }}>
+                              {col.heading}
+                            </p>
+                            {col.items.map((l) => {
+                              const a = isActive(l.href);
+                              return (
+                                <Link
+                                  key={l.label}
+                                  href={l.href}
+                                  role="menuitem"
+                                  aria-current={a ? 'page' : undefined}
+                                  onClick={() => setOpenGroup(null)}
+                                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors hover:bg-white/5"
+                                >
+                                  {l.img && (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={l.img} alt="" className="w-12 h-12 rounded-lg object-cover shrink-0" style={{ background: '#fff' }} />
+                                  )}
+                                  <span className="min-w-0">
+                                    <span className="block text-[15px] font-semibold" style={{ color: a ? C.primary : C.fg }}>
+                                      {l.label}
+                                    </span>
+                                    {l.hint && (
+                                      <span className="block text-xs mt-0.5" style={{ color: C.muted }}>
+                                        {l.hint}
+                                      </span>
+                                    )}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        ))}
+                        {entry.feature && (
+                          <Link
+                            href={entry.feature.href}
+                            role="menuitem"
+                            onClick={() => setOpenGroup(null)}
+                            className="rounded-xl p-5 flex flex-col justify-between gap-4 transition-opacity hover:opacity-90"
+                            style={{ background: 'linear-gradient(140deg, rgba(164,214,94,0.18), rgba(164,214,94,0.04))', border: `1px solid ${C.primary}55` }}
+                          >
+                            <span>
+                              <span className="block text-base font-bold mb-1" style={{ color: C.fg }}>
+                                {entry.feature.label}
+                              </span>
+                              <span className="block text-sm" style={{ color: C.muted }}>
+                                {entry.feature.hint}
+                              </span>
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: C.primary }}>
+                              {entry.feature.cta} <ArrowRight className="h-4 w-4" aria-hidden />
+                            </span>
+                          </Link>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                  {open && !entry.columns && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 top-full pt-2 z-50"
+                      role="menu"
+                      aria-label={entry.label}
+                    >
+                      <div
+                        className="min-w-[280px] rounded-xl p-2 shadow-2xl"
+                        style={{
+                          background: 'rgba(20,55,48,0.98)',
+                          border: `1px solid ${C.border}`,
+                          backdropFilter: 'blur(12px)',
+                          WebkitBackdropFilter: 'blur(12px)',
+                        }}
+                      >
+                        {entry.items.map((l) => {
+                          const a = isActive(l.href);
+                          return (
+                            <Link
+                              key={l.label}
+                              href={l.href}
+                              role="menuitem"
+                              aria-current={a ? 'page' : undefined}
+                              onClick={() => setOpenGroup(null)}
+                              className="block px-3 py-2 rounded-lg transition-colors hover:bg-white/5"
+                            >
+                              <span className="block text-[15px] font-medium" style={{ color: a ? C.primary : C.fg }}>
+                                {l.label}
+                              </span>
+                              {l.hint && (
+                                <span className="block text-xs mt-0.5" style={{ color: C.muted }}>
+                                  {l.hint}
+                                </span>
+                              )}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* Secondary CTA — sends users to the Meo web app at
-              app.meterbolic.com (Cognito Hosted-UI handles login +
-              signup there). Hidden on small screens to avoid crowding
-              the primary "Get Meo" CTA; the mobile drawer carries it. */}
+          {/* Secondary CTA — the Meo web app (Cognito Hosted-UI handles
+              login + signup there). Hidden on small screens to avoid
+              crowding the primary CTA; the drawer carries it. */}
           <a
-            href="https://app.meterbolic.com/"
-            className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-sm transition-colors hover:bg-white/5"
+            href={MEO_APP_URL}
+            className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-sm whitespace-nowrap transition-colors hover:bg-white/5"
             style={{ color: C.fg, border: `1px solid ${C.border}` }}
           >
             <LogIn className="h-4 w-4" />
             <span>Sign in</span>
           </a>
+          {!affiliate && (
+            <a
+              href={SHOP_URL}
+              className="hidden xl:inline-flex items-center px-3 py-2 rounded-xl font-semibold text-sm transition-colors hover:bg-white/5"
+              style={{ color: C.fg, border: `1px solid ${C.border}` }}
+            >
+              Shop
+            </a>
+          )}
           <Link
-            href={affiliate ? attributed(`/a/${affiliate.slug}#tiers`, affiliate) : '/pricing'}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition-opacity hover:opacity-90"
+            href={affiliate ? attributed(`/a/${affiliate.slug}#tiers`, affiliate) : '/partner-with-us'}
+            className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl font-semibold text-sm whitespace-nowrap transition-opacity hover:opacity-90"
             style={{ background: C.primary, color: C.primaryFg }}
           >
-            <span>Get Meo</span>
-            <ArrowRight className="h-4 w-4" />
+            {/* Phones get the short label so the logo and menu button keep their room. */}
+            <span>{affiliate ? 'Get Meo' : <>Partner<span className="hidden sm:inline"> with us</span></>}</span>
+            <ArrowRight className="hidden sm:block h-4 w-4" />
           </Link>
           <button
             onClick={() => setMenuOpen(true)}
@@ -367,7 +721,7 @@ export function Navbar({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
         </div>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer: every destination, with group labels as headings. */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -378,7 +732,7 @@ export function Navbar({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
             className="xl:hidden fixed inset-0 z-[60] flex flex-col"
             style={{ background: 'rgba(10,31,26,0.96)', backdropFilter: 'blur(16px)' }}
           >
-            <div className="flex items-center justify-between px-6 py-4">
+            <div className="flex items-center justify-between px-6 py-4 shrink-0">
               <div className="flex items-center gap-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -403,48 +757,98 @@ export function Navbar({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex flex-col px-6 pt-8 gap-2">
-              {links.map((l) => {
-                const active = isActive(l.href);
+            <div className="flex-1 overflow-y-auto flex flex-col px-6 pt-4 pb-10 gap-1">
+              {nav.map((entry) => {
+                if (!isNavGroup(entry)) {
+                  const active = isActive(entry.href);
+                  return (
+                    <Link
+                      key={entry.label}
+                      href={entry.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className="relative text-2xl font-semibold py-2 pl-4 rounded-lg transition-colors"
+                      style={{
+                        color: active ? C.primary : C.fg,
+                        background: active ? 'rgba(164,214,94,0.10)' : 'transparent',
+                      }}
+                    >
+                      {active && (
+                        <span
+                          className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full"
+                          style={{ background: C.primary, boxShadow: `0 0 10px ${C.primary}` }}
+                          aria-hidden
+                        />
+                      )}
+                      {entry.label}
+                    </Link>
+                  );
+                }
+                const expanded = mobileGroup === entry.label;
+                const links: NavLeaf[] = [
+                  ...(entry.href ? [{ label: 'Overview', href: entry.href }] : []),
+                  ...entry.items,
+                ];
                 return (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setMenuOpen(false)}
-                    aria-current={active ? 'page' : undefined}
-                    className="relative text-2xl font-semibold py-2 pl-4 rounded-lg transition-colors"
-                    style={{
-                      color: active ? C.primary : C.fg,
-                      background: active ? 'rgba(164,214,94,0.10)' : 'transparent',
-                    }}
-                  >
-                    {active && (
-                      <span
-                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full"
-                        style={{ background: C.primary, boxShadow: `0 0 10px ${C.primary}` }}
-                        aria-hidden
-                      />
+                  <div key={entry.label} style={{ borderBottom: `1px solid ${C.border}` }}>
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      onClick={() => setMobileGroup(expanded ? null : entry.label)}
+                      className="w-full flex items-center justify-between text-xl font-semibold py-3.5 pl-4 pr-2 min-h-[44px]"
+                      style={{ color: groupActive(entry) ? C.primary : C.fg }}
+                    >
+                      {entry.label}
+                      <ChevronDown className="h-5 w-5 transition-transform" style={{ transform: expanded ? 'rotate(180deg)' : 'none' }} aria-hidden />
+                    </button>
+                    {expanded && (
+                      <div className="pb-3">
+                        {links.map((l) => {
+                          const active = l.label !== 'Overview' && isActive(l.href);
+                          return (
+                            <Link
+                              key={l.label}
+                              href={l.href}
+                              onClick={() => setMenuOpen(false)}
+                              aria-current={active ? 'page' : undefined}
+                              className="block text-base py-2.5 pl-6 pr-2 rounded-lg min-h-[44px]"
+                              style={{ color: active ? C.primary : C.fg, background: active ? 'rgba(164,214,94,0.10)' : 'transparent' }}
+                            >
+                              {l.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
                     )}
-                    {l.label}
-                  </Link>
+                  </div>
                 );
               })}
+              {!affiliate && (
+                <a
+                  href={SHOP_URL}
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-base"
+                  style={{ color: C.fg, border: `1px solid ${C.border}` }}
+                >
+                  Shop
+                </a>
+              )}
               <a
-                href="https://app.meterbolic.com/"
+                href={MEO_APP_URL}
                 onClick={() => setMenuOpen(false)}
-                className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-base"
+                className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-base"
                 style={{ color: C.fg, border: `1px solid ${C.primary}` }}
               >
                 <LogIn className="h-4 w-4" />
                 Sign in
               </a>
               <Link
-                href={attributed('/checkout', affiliate)}
+                href={affiliate ? attributed('/checkout', affiliate) : '/partner-with-us'}
                 onClick={() => setMenuOpen(false)}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-base"
                 style={{ background: C.primary, color: C.primaryFg }}
               >
-                Get Meo · {formatGBP(KIT_PRODUCT.price)} <ArrowRight className="h-4 w-4" />
+                {affiliate ? `Get Meo · ${formatGBP(KIT_PRODUCT.price)}` : 'Partner with us'} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>
@@ -525,7 +929,7 @@ function Hero() {
         style={{ background: 'rgba(0,0,0,0.55)' }}
       />
 
-      <div className="relative max-w-5xl mx-auto w-full text-center">
+      <div className="relative max-w-6xl mx-auto w-full text-center">
         {/* Headline with inline pill image */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
@@ -692,7 +1096,7 @@ function ProblemSection() {
   ];
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="The visibility problem"
           title={<>Cholesterol changes daily. Most people check it once a year.</>}
@@ -723,7 +1127,7 @@ function ProblemSection() {
         </div>
 
         <p className="mt-10 text-center text-lg font-medium" style={{ color: C.primary, fontFamily: 'var(--font-serif), -apple-system, BlinkMacSystemFont, sans-serif' }}>
-          That isn&apos;t a willpower problem. That&apos;s a visibility problem — and Meo fixes it.
+          That isn&rsquo;t a willpower problem. That&rsquo;s a visibility problem — and Meo fixes it.
         </p>
       </div>
     </section>
@@ -769,10 +1173,10 @@ function WhyTestsFailSection() {
   ];
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Why the standard blood test fails"
-          title={<>One number. Once a year. In a language you weren&apos;t taught.</>}
+          title={<>One number. Once a year. In a language you weren&rsquo;t taught.</>}
         />
         {/* Desktop: 3-column table. Mobile: each row becomes a stacked
             card with the greyed problem on top and the accented Meo
@@ -792,7 +1196,7 @@ function WhyTestsFailSection() {
             style={{ background: 'rgba(255,255,255,0.04)', color: C.muted }}
           >
             <div role="columnheader">Standard blood test</div>
-            <div role="columnheader">What&apos;s missing</div>
+            <div role="columnheader">What&rsquo;s missing</div>
             <div role="columnheader" style={{ color: C.primary }}>What Meo does</div>
           </div>
           {rows.map(([l, m, r], i) => (
@@ -845,7 +1249,7 @@ function WhyTestsFailSection() {
           ))}
         </div>
         <p className="mt-10 text-center font-medium text-lg max-w-2xl mx-auto" style={{ color: C.fg }}>
-          The core problem isn&apos;t the test. It&apos;s the gap between <span style={{ color: C.primary }}>data</span> and <span style={{ color: C.primary }}>decision</span> — and that gap is what Meo closes.
+          The core problem isn&rsquo;t the test. It&rsquo;s the gap between <span style={{ color: C.primary }}>data</span> and <span style={{ color: C.primary }}>decision</span> — and that gap is what Meo closes.
         </p>
       </div>
     </section>
@@ -861,7 +1265,7 @@ function MeetMeoSection() {
   ];
   return (
     <section id="how-it-works" className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Meet Meo"
           title={<>Meo is a <span style={{ color: C.primary }}>system</span>. Not a gadget.</>}
@@ -993,7 +1397,7 @@ function OfferStackSection() {
       <div className="max-w-3xl mx-auto">
         <SectionHeader
           eyebrow="What's actually in the £149"
-          title={<>You&apos;re buying <span style={{ color: C.primary }}>{formatGBP(total)}</span> of value for {formatGBP(price)}.</>}
+          title={<>You&rsquo;re buying <span style={{ color: C.primary }}>{formatGBP(total)}</span> of value for {formatGBP(price)}.</>}
           subtitle="No promo, no countdown, no flash sale. Every item is listed so you can see exactly what you are getting — and what it costs outside the bundle."
         />
 
@@ -1078,7 +1482,7 @@ function OfferStackSection() {
 function BiomarkersSection() {
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto text-center">
+      <div className="max-w-6xl mx-auto text-center">
         <SectionHeader
           eyebrow="What Meo measures"
           title={<>Six markers · Life-changing visualisations · One drop of blood</>}
@@ -1111,7 +1515,7 @@ function BiomarkersSection() {
 function LipidTrackingSection() {
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -1138,7 +1542,7 @@ function LipidTrackingSection() {
             The device
           </p>
           <h2 className="font-extrabold mb-5" style={{ color: C.fg, fontFamily: 'var(--font-serif), -apple-system, BlinkMacSystemFont, sans-serif', fontSize: 'clamp(28px, 4vw, 36px)' }}>
-            A lab&apos;s precision. Your kitchen table&apos;s convenience.
+            A lab&rsquo;s precision. Your kitchen table&rsquo;s convenience.
           </h2>
           <p className="text-base mb-8" style={{ color: C.muted }}>
             From a single finger-prick. In under 3 minutes. As often as you want.
@@ -1168,7 +1572,7 @@ function LipidTrackingSection() {
 function InsulinPatternSection() {
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Pattern insight"
           title={<>The <span style={{ color: C.primary }}>pattern</span> behind the number.</>}
@@ -1182,7 +1586,7 @@ function InsulinPatternSection() {
               Meo AI reads patterns inspired by that framework — analysed across your lipid readings over time — and surfaces a simplified <strong style={{ color: C.fg }}>insulin-pattern signal</strong>.
             </p>
             <p className="font-medium" style={{ color: C.fg }}>
-              It is not a diagnosis. It&apos;s a pattern flag: a gentle nudge that says <em>&quot;something here is worth watching.&quot;</em>
+              It is not a diagnosis. It&rsquo;s a pattern flag: a gentle nudge that says <em>&quot;something here is worth watching.&quot;</em>
             </p>
           </div>
           <motion.div
@@ -1222,7 +1626,7 @@ function InsulinPatternSection() {
 function BioAgeSection() {
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="flex justify-center mb-4">
           <img src="/bas-logo.svg" alt="Biological Age Score" className="w-20 h-20 opacity-90" />
         </div>
@@ -1269,7 +1673,7 @@ function BioAgeSection() {
           </div>
         </div>
         <p className="mt-10 max-w-2xl mx-auto italic text-base text-center" style={{ color: C.muted }}>
-          Don&apos;t fixate on the number itself. Watch it move. That&apos;s the whole point.
+          Don&rsquo;t fixate on the number itself. Watch it move. That&rsquo;s the whole point.
         </p>
       </div>
     </section>
@@ -1280,7 +1684,7 @@ function BioAgeSection() {
 function ScoresSection() {
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Your Meo Dashboard"
           title={<>See your metabolic health <span style={{ color: C.primary }}>at a glance.</span></>}
@@ -1363,7 +1767,7 @@ function MeoAISection() {
   ];
   return (
     <section className="py-20 sm:py-28 px-5 sm:px-6 relative" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-6"
@@ -1380,7 +1784,7 @@ function MeoAISection() {
             <span style={{ color: C.primary }}>biology</span> back to you.
           </h2>
           <p className="max-w-2xl mx-auto text-base sm:text-lg" style={{ color: C.muted }}>
-            This is what you&apos;re actually buying. The meter collects. Your Biological Age Score tracks.
+            This is what you&rsquo;re actually buying. The meter collects. Your Biological Age Score tracks.
             <strong style={{ color: C.fg }}> Meo AI is where Meo becomes Meo.</strong>
           </p>
         </div>
@@ -1473,7 +1877,7 @@ function AppPreviewSection() {
 
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6 overflow-hidden" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.pillFg }}>
             The Meo AI platform
@@ -1711,7 +2115,7 @@ function SvgGauge({ cfg, delay = 0 }: { cfg: GaugeConfig; delay?: number }) {
 function GaugesPreviewSection() {
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-14">
           <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.pillFg }}>
             Your dashboard
@@ -1753,7 +2157,7 @@ function EbookSection() {
   ];
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Book + copy row — text left, image right (mirrors device section) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center mb-14">
           <motion.div
@@ -2021,7 +2425,7 @@ function BenefitsSection() {
   ];
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader eyebrow="What you walk away with" title={<>What you actually walk away with.</>} />
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {items.map((b, i) => (
@@ -2053,7 +2457,7 @@ function NumbersVsInsightsSection() {
   ];
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Numbers vs. Insights"
           title={<>Your meter gives you numbers. Meo gives you <span style={{ color: C.primary }}>understanding</span>.</>}
@@ -2103,7 +2507,7 @@ function NumbersVsInsightsSection() {
           Numbers change nothing. <span style={{ color: C.primary }}>Understanding</span> changes everything.
         </p>
         <div className="text-center mt-8">
-          <CTAButton>This is the picture you&apos;ve been missing <ArrowRight className="h-4 w-4" /></CTAButton>
+          <CTAButton>This is the picture you&rsquo;ve been missing <ArrowRight className="h-4 w-4" /></CTAButton>
         </div>
       </div>
     </section>
@@ -2123,7 +2527,7 @@ function TestimonialsSection() {
   ];
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Beta tester feedback"
           title={<>The first people using Meo.</>}
@@ -2174,8 +2578,8 @@ function ObjectionsSection() {
   ];
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-4xl mx-auto">
-        <SectionHeader eyebrow="The honest answers" title={<>What you&apos;re probably wondering.</>} />
+      <div className="max-w-6xl mx-auto">
+        <SectionHeader eyebrow="The honest answers" title={<>What you&rsquo;re probably wondering.</>} />
         <div className="mt-10 space-y-4">
           {items.map((it, i) => (
             <motion.div
@@ -2224,7 +2628,7 @@ function GuaranteeSection() {
           &ldquo;Start seeing, or send it back.&rdquo;
         </h2>
         <p className="text-base mb-8 max-w-xl mx-auto" style={{ color: C.muted }}>
-          Use Meo for 30 days. Take your readings. Watch your Biological Age Score update. If you don&apos;t feel clearer, in control, and like you finally understand what your body&apos;s been trying to tell you — return the device. Full refund on the device. No questions asked.
+          Use Meo for 30 days. Take your readings. Watch your Biological Age Score update. If you don&rsquo;t feel clearer, in control, and like you finally understand what your body&rsquo;s been trying to tell you — return the device. Full refund on the device. No questions asked.
         </p>
         <CTAButton size="lg">Claim your risk-free 30 days <ArrowRight className="h-4 w-4" /></CTAButton>
         <p className="text-xs mt-5" style={{ color: C.muted }}>
@@ -2246,7 +2650,7 @@ function AddonsSection() {
   const items = KIT_ADDONS.slice(0, 3); // headline 3 on the landing; full list at checkout
   return (
     <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="Go deeper"
           title={<>Extend the system.</>}
@@ -2393,7 +2797,7 @@ function NewsletterSection() {
           Not ready to buy? Get the first chapter free.
         </h2>
         <p className="text-base mb-8" style={{ color: C.muted }}>
-          Subscribe and we&apos;ll send you a free extract from{' '}
+          Subscribe and we&rsquo;ll send you a free extract from{' '}
           <strong style={{ color: C.fg }}>The Thin Book of Fat</strong> by Marina Young — plus early access to new products in the Metabolic Health Tracker Series. No spam, ever.
         </p>
         {state === 'done' ? (
@@ -2462,7 +2866,7 @@ function NewsletterSection() {
 function CloserSection() {
   return (
     <section className="py-20 px-5 sm:px-6 text-center" style={{ background: C.bg }}>
-      <div className="max-w-2xl mx-auto">
+      <div className="max-w-3xl mx-auto">
         <p className="text-xs font-semibold tracking-wide mb-4" style={{ color: C.pillFg }}>
           Still here?
         </p>
@@ -2499,18 +2903,45 @@ function CloserSection() {
 export function Footer({ affiliate }: { affiliate?: ChromeAffiliate | null } = {}) {
   // Same two rules as the Navbar: hide the rival/unattributed
   // destinations, attribute everything that survives.
+  const solutions = [
+    { label: 'Clinical automation', href: '/solutions/clinical-automation' },
+    { label: 'Healthcare AI', href: '/solutions/healthcare-ai' },
+    { label: 'Enterprise', href: '/solutions/enterprise' },
+    { label: 'Connected health', href: '/solutions/connected-health' },
+    { label: 'Custom development', href: '/development' },
+    { label: 'Industries', href: '/industries' },
+  ];
+  const whiteLabel = [
+    { label: 'Overview', href: '/white-label' },
+    { label: 'CGM', href: '/white-label/cgm' },
+    { label: 'CLM', href: '/white-label/clm' },
+    { label: 'Metabolic platform', href: '/white-label/metabolic-health' },
+    { label: 'Practitioner portal', href: '/white-label/practitioner' },
+  ];
   const product = [
-    { label: 'Home', href: '/' },
-    { label: 'How it works', href: '/how-it-works' },
-    { label: 'Coaching', href: '/coaching' },
+    { label: 'Personal health', href: '/personal-health' },
+    { label: 'Meo AI', href: '/app' },
+    { label: 'Meo Care', href: '/personal-health#meo-care' },
+    { label: 'Digital Lipid Meter', href: '/products/lipid-meter' },
+    { label: 'Hydration Pod', href: '/products/hydration-pod' },
+    { label: 'All devices (3D)', href: '/devices' },
     { label: 'The KRAFT Test', href: '/kraft-test' },
-    { label: 'Services', href: '/services' },
+    { label: 'Coaching', href: '/coaching' },
     { label: 'Pricing', href: '/pricing' },
+    { label: 'How it works', href: '/how-it-works' },
+    { label: 'Services', href: '/services' },
+    { label: 'Shop', href: SHOP_URL },
+    { label: 'Meo app (web)', href: MEO_APP_URL },
+    { label: 'Practitioner portal', href: PORTAL_URL },
     { label: 'Open chat', href: '/chat' },
   ];
   const company = [
     { label: 'About', href: '/about' },
+    { label: 'Team & advisors', href: '/about#team' },
+    { label: 'Research', href: '/research' },
     { label: 'Partners', href: '/partners' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Partner with us', href: '/partner-with-us' },
   ];
   const scope = (items: { label: string; href: string }[]) =>
     (affiliate ? items.filter((l) => !AFFILIATE_HIDDEN_PATHS.has(l.href)) : items).map((l) => ({
@@ -2531,7 +2962,7 @@ export function Footer({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
       style={{ background: 'rgba(28,74,64,0.92)', backdropFilter: 'blur(12px)', borderTop: `1px solid ${C.border}` }}
     >
       {/* Top section: brand + 3 link columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10 pb-8" style={{ borderBottom: `1px solid ${C.border}` }}>
+      <div className={`grid grid-cols-1 sm:grid-cols-2 ${affiliate ? 'lg:grid-cols-4' : 'lg:grid-cols-6'} gap-8 mb-10 pb-8`} style={{ borderBottom: `1px solid ${C.border}` }}>
         <div>
           <Link href={chromeHome(affiliate)} className="inline-flex items-center gap-2.5 mb-3" aria-label="Meo by Meterbolic — home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -2548,13 +2979,61 @@ export function Footer({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
               Meo
             </span>
           </Link>
-          <p className="text-xs leading-relaxed" style={{ color: C.muted }}>
-            Meo — the Metabolic Intelligence System by Meterbolic.
+          <p className="text-xs leading-relaxed mb-3" style={{ color: C.muted }}>
+            Healthcare technology and metabolic intelligence. Home of Meo.
           </p>
+          {/* Canonical, permanent store links — MEO AI is live on both
+              stores (App Store id6762066841, Play Store com.meo.meterbolic),
+              not a TestFlight-only beta. Kept here, in the one footer shared
+              by every page on the site, as the single authoritative source
+              search engines can read these links from. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download MEO AI on the App Store"
+              className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg hover:underline"
+              style={{ color: C.fg, border: `1px solid ${C.border}` }}
+            >
+              App Store
+            </a>
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download MEO AI on Google Play"
+              className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg hover:underline"
+              style={{ color: C.fg, border: `1px solid ${C.border}` }}
+            >
+              Google Play
+            </a>
+          </div>
         </div>
 
-        <nav aria-label="Product">
-          <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.fg }}>Product</p>
+        {!affiliate && (
+          <nav aria-label="Solutions and services">
+            <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.fg }}>Solutions &amp; services</p>
+            <ul className="space-y-2 text-sm">
+              {solutions.map((l) => (
+                <li key={l.href}><Link href={l.href} className="hover:underline" style={{ color: C.muted }}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {!affiliate && (
+          <nav aria-label="White label">
+            <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.fg }}>White label</p>
+            <ul className="space-y-2 text-sm">
+              {whiteLabel.map((l) => (
+                <li key={l.href}><Link href={l.href} className="hover:underline" style={{ color: C.muted }}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <nav aria-label="Products and support">
+          <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.fg }}>Products &amp; support</p>
           <ul className="space-y-2 text-sm">
             {productLinks.map((l) => (
               <li key={l.href}><Link href={l.href} className="hover:underline" style={{ color: C.muted }}>{l.label}</Link></li>
@@ -2574,7 +3053,7 @@ export function Footer({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
         </nav>
 
         <nav aria-label="Legal">
-          <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.fg }}>Legal</p>
+          <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.fg }}>Legal &amp; trust</p>
           <ul className="space-y-2 text-sm">
             <li><Link href="/trust" className="hover:underline" style={{ color: C.muted }}>Trust &amp; data protection</Link></li>
             <li><Link href="/privacy" className="hover:underline" style={{ color: C.muted }}>Privacy Policy</Link></li>
@@ -2611,7 +3090,7 @@ export function Footer({ affiliate }: { affiliate?: ChromeAffiliate | null } = {
         and are not a substitute for professional testing. Meo AI provides pattern-based insights, not medical advice;
         if something concerns you, speak to a healthcare professional.
       </p>
-      <p className="text-xs" style={{ color: C.muted }}>© 2026 Metabolic Health Ltd. All rights reserved.</p>
+      <p className="text-xs" style={{ color: C.muted }}>© 2026 Meterbolic Health Ltd. All rights reserved.</p>
     </footer>
   );
 }
@@ -2787,7 +3266,7 @@ function ExitIntentOverlay() {
               className="font-extrabold mt-4 mb-3 leading-tight"
               style={{ color: C.fg, fontSize: 'clamp(22px, 4vw, 28px)', fontFamily: 'var(--font-serif), -apple-system, BlinkMacSystemFont, sans-serif' }}
             >
-              Your metabolism <span style={{ color: C.primary }}>doesn&apos;t take a break.</span>
+              Your metabolism <span style={{ color: C.primary }}>doesn&rsquo;t take a break.</span>
             </h2>
             <p className="text-sm mb-4" style={{ color: C.muted }}>
               364 days of drift invisible between one annual blood draw and the next.

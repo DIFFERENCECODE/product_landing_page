@@ -41,3 +41,10 @@ data/stock.json
 data/
 .env.local.bak
 .env.local.bak.*
+
+# build backups and editor/backup copies (never commit)
+/.next.bak-*/
+*.bak
+*.bak.*
+*.bak-*
+._*

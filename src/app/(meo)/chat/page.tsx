@@ -19,11 +19,13 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, MessageCircle, Mail, LogIn, UserPlus } from 'lucide-react';
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
+import { SHOP_URL, MEO_APP_URL } from '@/lib/siteLinks';
 
 export const metadata: Metadata = {
   title: 'Meo AI — Early access',
   description:
-    "Meo's metabolic-health AI chat is in closed access for kit owners. Buy a Meo Starter or join the newsletter for sign-in details when the public chat opens.",
+    "Meo's metabolic-health AI chat is in closed access for kit owners. Get a kit from the shop, open the Meo app, or join the newsletter for sign-in details when the public chat opens.",
+  alternates: { canonical: '/chat' },
   robots: { index: false, follow: true },
 };
 
@@ -114,25 +116,43 @@ export default function ChatPage() {
             Or get going another way:
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-            <Link
-              href="/checkout"
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+            <a
+              href={SHOP_URL}
               className="rounded-2xl p-6 transition-opacity hover:opacity-90"
               style={{ background: C.bgCard, border: `1px solid ${C.primary}` }}
             >
               <p className="text-xs font-semibold tracking-wide mb-2" style={{ color: C.primary }}>
-                Get Meo Starter
+                Get the kit
               </p>
               <p className="text-sm font-semibold mb-1" style={{ color: C.fg }}>
-                Lipid kit + 6 months of Meo AI
+                Meters, sensors and strips
               </p>
               <p className="text-xs" style={{ color: C.muted }}>
-                £149 one-time. Sign-in details ship with the kit.
+                Everything ships from the Meterbolic shop. Sign-in details come with the kit.
               </p>
               <span className="inline-flex items-center gap-1 mt-3 text-xs font-semibold" style={{ color: C.primary }}>
-                Buy a kit <ArrowRight className="h-3.5 w-3.5" />
+                Visit the shop <ArrowRight className="h-3.5 w-3.5" />
               </span>
-            </Link>
+            </a>
+            <a
+              href={MEO_APP_URL}
+              className="rounded-2xl p-6 transition-opacity hover:opacity-90"
+              style={{ background: C.bgCard, border: `1px solid ${C.border}` }}
+            >
+              <p className="text-xs font-semibold tracking-wide mb-2" style={{ color: C.pillFg }}>
+                Meo AI app
+              </p>
+              <p className="text-sm font-semibold mb-1" style={{ color: C.fg }}>
+                Web, iPhone and Android
+              </p>
+              <p className="text-xs" style={{ color: C.muted }}>
+                Already have an account? The full Meo app lives at meo.meterbolic.com and on both app stores.
+              </p>
+              <span className="inline-flex items-center gap-1 mt-3 text-xs font-semibold" style={{ color: C.muted }}>
+                Open the app <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
             <a
               href="mailto:hello@meterbolic.com?subject=Meo%20AI%20early%20access"
               className="rounded-2xl p-6 transition-opacity hover:opacity-90"
@@ -145,7 +165,7 @@ export default function ChatPage() {
                 Email when public chat opens
               </p>
               <p className="text-xs" style={{ color: C.muted }}>
-                We&apos;ll write the moment public access lands.
+                We&rsquo;ll write the moment public access lands.
               </p>
               <span className="inline-flex items-center gap-1 mt-3 text-xs font-semibold" style={{ color: C.muted }}>
                 <Mail className="h-3.5 w-3.5" /> Email us

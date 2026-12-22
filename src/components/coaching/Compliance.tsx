@@ -18,7 +18,7 @@ import { C, FONT_SERIF } from '@/lib/design-tokens';
 export default function Compliance() {
   return (
     <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <details className="group">
           <summary className="cursor-pointer list-none flex items-center justify-center gap-3 text-center">
             <h2
@@ -43,7 +43,7 @@ export default function Compliance() {
 
           <div className="space-y-6 mt-10">
           <p className="text-base sm:text-lg leading-relaxed" style={{ color: C.fg }}>
-            This programme, delivered by Dr Arup Sen of EoS Longevity in partnership with
+            This programme, delivered by Dr Arup Sen of Eos Longevity in partnership with
             Meterbolic, is a wellness and lifestyle coaching service. It supports healthy
             habits and helps you engage with your own metabolic trends.
           </p>

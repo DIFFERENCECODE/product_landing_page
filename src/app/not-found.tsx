@@ -53,7 +53,7 @@ export default function NotFound() {
           textWrap: 'balance',
         }}
       >
-        That page <span style={{ color: C.primary }}>doesn&apos;t exist</span>.
+        That page <span style={{ color: C.primary }}>doesn&rsquo;t exist</span>.
       </h1>
       <p className="text-base mb-8 max-w-md mx-auto" style={{ color: C.muted }}>
         The link might be old or mistyped. Heading you back home in {seconds}s.

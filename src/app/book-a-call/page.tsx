@@ -1,16 +1,26 @@
+import type { Metadata } from "next";
 import Script from "next/script";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, webPageLd } from "@/lib/seo";
 
-export const metadata = {
-  title: "Book a Call",
-  description: "Book a consultation with the Meterbolic team.",
+const PAGE_TITLE = "Book a call | Meterbolic";
+const PAGE_DESCRIPTION = "Book a call with the Meterbolic team about Meo, the KRAFT test, coaching or partnerships. Pick a time that suits you.";
+
+export const metadata: Metadata = {
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: "/book-a-call" },
+  openGraph: { type: "website", url: "/book-a-call", siteName: "Meterbolic", locale: "en_GB", title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
 
 const CAL_ID = "MMGWabmpinUNSyrmrCQz";
 
 export default function BookACallPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16">
+    <main className="mx-auto max-w-[1200px] px-5 sm:px-6 py-16">
+      <JsonLd data={[breadcrumbLd([{ name: "Book a call", path: "/book-a-call" }]), webPageLd("ContactPage", "Book a call", PAGE_DESCRIPTION, "/book-a-call")]} />
       <div className="mb-8 text-center">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
           Book a Call

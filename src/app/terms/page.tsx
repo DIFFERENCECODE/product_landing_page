@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd } from '@/lib/seo';
 import { LegalPageShell, LegalH2, LegalH3 } from '@/components/LegalPageShell';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Terms of sale and use for Meo by Metabolic Health Ltd.',
+  title: { absolute: 'Terms of service | Meterbolic' },
+  description:
+    'Terms of sale and use for Meo by Meterbolic Health Ltd: the device, the app, subscriptions, refunds and the wellness-not-medical-advice boundary.',
+  alternates: { canonical: '/terms' },
   robots: { index: true, follow: true },
+  openGraph: { type: 'website', url: '/terms', siteName: 'Meterbolic', locale: 'en_GB', title: 'Terms of service | Meterbolic' },
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -21,6 +26,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbLd([{ name: 'Terms of service', path: '/terms' }])} />
     <LegalPageShell
       eyebrow="Legal"
       title="Terms of Service"
@@ -37,7 +44,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <LegalH2>2. What you&apos;re buying</LegalH2>
+        <LegalH2>2. What you&rsquo;re buying</LegalH2>
         <ul className="list-disc pl-6 space-y-2">
           <li>
             One Digital Lipid Meter device, lancets, test strips and carry case
@@ -74,7 +81,7 @@ export default function TermsPage() {
         <p>
           Payment is taken at checkout via Stripe. Orders ship within 72 hours
           within the UK and EU; 2&ndash;5 business days delivery typical.
-          Shipping is £9.99.
+          Shipping is included in the price.
         </p>
       </section>
 
@@ -165,12 +172,13 @@ export default function TermsPage() {
       <section>
         <LegalH2>10. Contact</LegalH2>
         <p>
-          Metabolic Health Ltd ·{' '}
+          Meterbolic Health Ltd ·{' '}
           <a href="mailto:hello@meterbolic.com" className="underline">
             hello@meterbolic.com
           </a>
         </p>
       </section>
     </LegalPageShell>
+    </>
   );
 }

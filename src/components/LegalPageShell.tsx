@@ -30,7 +30,7 @@ export function LegalPageShell({
     <main className="min-h-screen flex flex-col" style={{ background: C.bg, color: C.fg }}>
       <Navbar />
       <article
-        className="flex-1 max-w-3xl w-full mx-auto px-5 sm:px-6 pt-32 pb-20 text-sm leading-relaxed"
+        className="flex-1 max-w-[1200px] w-full mx-auto px-5 sm:px-6 pt-32 pb-20 text-sm leading-relaxed"
         style={{ color: C.muted }}
       >
         <Link

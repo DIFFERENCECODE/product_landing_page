@@ -9,14 +9,51 @@ import Link from 'next/link';
 import { ArrowLeft, Stethoscope, Activity, Briefcase, Watch, FlaskConical, Mail, ArrowRight, Award, GraduationCap, Microscope, Quote, Sun } from 'lucide-react';
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
+import { PORTAL_URL } from '@/lib/siteLinks';
 import TrustBadge from '@/components/TrustBadge';
 import { EOS_PROGRAMME_URL } from '@/lib/programmes';
+import { FaqSection } from '@/components/FaqSection';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd, webPageLd } from '@/lib/seo';
+
+const PAGE_TITLE = 'Partner with Meterbolic: clinics, coaches, employers, insurers';
+const PAGE_DESCRIPTION =
+  'Partner with Meterbolic: at-home metabolic testing and outcome data for clinics, coaches, employers, insurers, wearables and research. Launch partner: Eos.';
 
 export const metadata: Metadata = {
-  title: 'Partners — Meterbolic',
-  description:
-    "Powering Prevention, Insight and Outcomes — Together. Whether you're a doctor, clinic, health coach, PT, gym, corporate well-being provider, insurer, wearable tech company, pharma team, or research organisation — Meterbolic helps you deliver preventative care earlier and generate real-world outcome data.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: '/partners' },
+  openGraph: { type: 'website', url: '/partners', siteName: 'Meterbolic', locale: 'en_GB', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
+
+const PARTNERS_FAQ = [
+  {
+    q: 'Who does Meterbolic partner with?',
+    a: 'Doctors and clinics, health coaches and personal trainers, corporate well-being providers, wearable and behaviour-app companies, pharma and insurers, and research organisations. Each gets at-home metabolic testing for the people they support and outcome data they can act on.',
+  },
+  {
+    q: 'What is the Practitioner Portal?',
+    a: 'A clinician and coach view of Meo. With a client\u2019s consent you see the same readings, ratios and trends they see, so a consultation starts from months of data rather than one blood draw.',
+  },
+  {
+    q: 'What is Meterbolic\u2019s role, and what is the partner\u2019s?',
+    a: 'We supply the testing, the AI interpretation and the trend; you supply the clinical or coaching judgement. Meo is a wellness and monitoring system and does not diagnose, so diagnosis and treatment stay with the practitioner.',
+  },
+  {
+    q: 'Is client data protected?',
+    a: 'Meterbolic Health Ltd is an ICO-registered data controller (ZC039400). Our Trust page sets out what we collect, where it lives, what our AI does and does not do with it, and your clients\u2019 rights under UK GDPR.',
+  },
+  {
+    q: 'Who is the launch partner?',
+    a: 'Eos Longevity, founded by Dr Arup Sen, delivers the Meo coaching programmes and acts on the metabolic signal Meo surfaces at home.',
+  },
+  {
+    q: 'How do I get started?',
+    a: 'Email partner@meterbolic.com or book a call. We will talk through your model and which partnership type fits, then agree terms case by case.',
+  },
+] as const;
 
 const PARTNER_TYPES = [
   {
@@ -46,7 +83,7 @@ const PARTNER_TYPES = [
   },
   {
     icon: Sun,
-    title: 'EoS Longevity',
+    title: 'Eos Longevity',
     body: 'Our launch partner in longevity medicine — consultant-led care that acts on the daily metabolic signal Meo surfaces at home.',
   },
 ] as const;
@@ -54,6 +91,7 @@ const PARTNER_TYPES = [
 export default function PartnersPage() {
   return (
     <main className="min-h-screen" style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={[breadcrumbLd([{ name: 'Partners', path: '/partners' }]), webPageLd('ContactPage', 'Partner with Meterbolic', PAGE_DESCRIPTION, '/partners')]} />
       <Navbar />
       {/* Back to home */}
       <div className="px-5 sm:px-6 pt-20">
@@ -83,26 +121,23 @@ export default function PartnersPage() {
         >
           Partner with <span style={{ color: C.primary }}>Meterbolic</span>
         </h1>
-        <p className="text-base sm:text-lg max-w-2xl mx-auto" style={{ color: C.muted }}>
-          Powering Prevention, Insight, and Outcomes — Together.
-        </p>
       </section>
 
       {/* Intro */}
       <section className="px-5 sm:px-6 py-12 sm:py-16" style={{ background: C.bgDeep }}>
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <h2
             className="font-extrabold mb-6 leading-tight"
             style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 38px)', textWrap: 'balance' }}
           >
             Powering prevention, insight and outcomes — together.
           </h2>
-          <div className="space-y-5 text-base sm:text-lg" style={{ color: C.muted }}>
+          <div className="space-y-5 text-base sm:text-lg max-w-3xl" style={{ color: C.muted }}>
             <p>
-              Whether you&apos;re a doctor, clinic, health coach, PT, gym, corporate well-being provider, insurer, wearable tech company, pharma team, or research organisation — Meterbolic enables you to deliver preventative care earlier, generate real-world outcome data, and create new value for the people you support.
+              Whether you&rsquo;re a doctor, clinic, health coach, PT, gym, corporate well-being provider, insurer, wearable tech company, pharma team, or research organisation — Meterbolic enables you to deliver preventative care earlier, generate real-world outcome data, and create new value for the people you support.
             </p>
             <p>
-              Our platform combines continuous glucose monitoring, advanced AI, and personalised coaching to help people understand and improve their metabolic health in real-time.
+              Our platform combines at-home metabolic testing, advanced AI, and personalised coaching to help people understand and improve their metabolic health in real time.
             </p>
           </div>
         </div>
@@ -142,11 +177,11 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      {/* Partner spotlight — Dr Arup Sen / EoS Longevity. Copy and
+      {/* Partner spotlight — Dr Arup Sen / Eos Longevity. Copy and
           credentials drawn from eos-longevity.pages.dev so nothing is
           fabricated. */}
       <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3 text-center" style={{ color: C.pillFg }}>
             Partner spotlight
           </p>
@@ -154,18 +189,18 @@ export default function PartnersPage() {
             className="font-extrabold mb-3 text-center leading-tight"
             style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 38px)', textWrap: 'balance' }}
           >
-            Dr Arup Sen — <span style={{ color: C.primary }}>EoS Longevity</span>
+            Dr Arup Sen — <span style={{ color: C.primary }}>Eos Longevity</span>
           </h2>
           <p className="text-center text-base mb-6 max-w-2xl mx-auto" style={{ color: C.muted }}>
-            Founder of EoS Longevity and consultant physician specialising in longevity medicine —
+            Founder of Eos Longevity and consultant physician specialising in longevity medicine —
             a UK-based personalised health-optimisation service.
           </p>
 
-          {/* Primary CTA into the EoS sales page. Destination is /eos,
-              not /a/EoS: /partners is a public, indexable page, and
+          {/* Primary CTA into the Eos sales page. Destination is /eos,
+              not /a/Eos: /partners is a public, indexable page, and
               /coaching is the canonical, indexable programme page for
-              the EoS offer (/eos serves the same page as an alias).
-              /a/EoS is the ATTRIBUTED UTM surface and is noindex —
+              the Eos offer (/eos serves the same page as an alias).
+              /a/Eos is the ATTRIBUTED UTM surface and is noindex —
               linking to it from organic copy would attribute organic
               traffic to the affiliate and put a noindex page in the
               crawl graph. The href is read from the registry so a
@@ -178,7 +213,7 @@ export default function PartnersPage() {
               className="inline-flex items-center gap-2 rounded-xl font-semibold px-5 py-3 text-sm transition-opacity hover:opacity-90"
               style={{ background: C.primary, color: C.primaryFg }}
             >
-              See the EoS coaching programmes
+              See the Eos coaching programmes
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -194,7 +229,7 @@ export default function PartnersPage() {
               </h3>
               <div className="space-y-4 text-sm sm:text-base leading-relaxed" style={{ color: C.muted }}>
                 <p>
-                  Dr Sen founded EoS Longevity to &ldquo;shift medicine from reacting to disease to
+                  Dr Sen founded Eos Longevity to &ldquo;shift medicine from reacting to disease to
                   proactively optimising health and longevity.&rdquo; The practice combines precision
                   diagnostics, personalised interventions and integrative expertise — delivered
                   through consultant-led care, advanced diagnostics and digital health tracking.
@@ -224,7 +259,7 @@ export default function PartnersPage() {
                 independence, and quality of life for as long as possible.&rdquo;
               </p>
               <p className="text-xs mt-4 font-semibold" style={{ color: C.pillFg }}>
-                — Dr Arup Sen, EoS Longevity
+                — Dr Arup Sen, Eos Longevity
               </p>
             </div>
           </div>
@@ -278,7 +313,7 @@ export default function PartnersPage() {
 
       {/* CTA */}
       <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
-        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <h2
               className="font-extrabold mb-4 leading-tight"
@@ -298,7 +333,7 @@ export default function PartnersPage() {
               Ready to start?
             </h3>
             <p className="text-sm mb-5" style={{ color: C.muted }}>
-              If you&apos;d like to set up a call or discuss partnership terms with one of our certified metabolic health specialists.
+              Get in touch if you&rsquo;d like to set up a call or discuss partnership terms with one of our certified metabolic health specialists.
             </p>
             <a
               href="mailto:partner@meterbolic.com"
@@ -309,15 +344,23 @@ export default function PartnersPage() {
               partner@meterbolic.com
               <ArrowRight className="h-4 w-4" />
             </a>
+            <p className="mt-4 text-xs" style={{ color: C.muted }}>
+              Already a partner?{' '}
+              <a href={PORTAL_URL} className="font-semibold hover:underline" style={{ color: C.primary }}>
+                Open the Practitioner Portal →
+              </a>
+            </p>
           </div>
         </div>
       </section>
+
+      <FaqSection items={PARTNERS_FAQ} eyebrow="Questions partners ask" />
 
       {/* Due-diligence surface. A partner puts their reputation and their
           client list behind us, so the ICO credential and the partner
           section of /trust belong on this page, not only in the footer. */}
       <section className="px-5 sm:px-6 pb-16 sm:pb-24">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <TrustBadge variant="panel" audience="partner" />
         </div>
       </section>

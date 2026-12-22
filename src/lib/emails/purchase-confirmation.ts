@@ -1,3 +1,9 @@
+// Where to get the app. MEO AI is live on both stores (no longer a
+// TestFlight-only beta), so these are permanent, hard-coded store URLs.
+const ANDROID_URL =
+  'https://play.google.com/store/apps/details?id=com.meo.meterbolic&hl=en_GB';
+const IOS_URL = 'https://apps.apple.com/gb/app/meo-ai/id6762066841';
+
 export function purchaseConfirmationHtml({
   name,
   email,
@@ -33,10 +39,21 @@ export function purchaseConfirmationHtml({
               <td style="font-size:14px;color:#e5e5e5;text-align:right;">Download the Meo app</td>
             </tr>
           </table>
-          <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#aaa;">
+          <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#aaa;">
             While you wait for your kit, set up your Meo account to be ready when your test strips arrive.
           </p>
+          <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#e5e5e5;">
+            <strong style="color:#00c896;">Your 6 months of Meo Pro is already included.</strong><br>
+            Just sign up with this email address &mdash; ${email} &mdash; and Pro unlocks itself.
+            It works whether you join today or in a few weeks&rsquo; time.
+          </p>
           <a href="https://app.meterbolic.com" style="display:inline-block;background:#00c896;color:#000;font-weight:600;font-size:14px;padding:12px 28px;border-radius:8px;text-decoration:none;">Set Up Meo Account</a>
+          <p style="margin:24px 0 0;font-size:13px;line-height:1.7;color:#888;">
+            Prefer the app?
+            <a href="${ANDROID_URL}" style="color:#00c896;">Android on Google Play</a>
+            &middot; <a href="${IOS_URL}" style="color:#00c896;">iOS on the App Store</a>
+            &middot; or use <a href="https://app.meterbolic.com" style="color:#00c896;">app.meterbolic.com</a> in any browser.
+          </p>
         </td></tr>
         <tr><td style="padding:24px 40px;border-top:1px solid #2a2a2a;">
           <p style="margin:0;font-size:12px;color:#555;line-height:1.6;">
@@ -68,7 +85,16 @@ export function purchaseConfirmationText({
     "",
     "You will receive a shipping notification once your kit is dispatched (2–3 business days).",
     "",
+    "Your 6 months of Meo Pro is already included.",
+    `Sign up with this email address (${email}) and Pro unlocks itself —`,
+    "whether you join today or in a few weeks' time.",
+    "",
     "Set up your Meo account now: https://app.meterbolic.com",
+    "",
+    "Get the app:",
+    `  Android: ${ANDROID_URL}`,
+    `  iOS: ${IOS_URL}`,
+    "  Any browser: https://app.meterbolic.com",
     "",
     `Questions? support@meterbolic.com`,
   ].join("\n");

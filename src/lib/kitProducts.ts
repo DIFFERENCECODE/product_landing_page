@@ -51,7 +51,7 @@ export const KIT_PRODUCT: KitProduct = {
   name: 'Metabolic Health Cholesterol Tracker',
   description:
     '6 months of Meo AI + Digital Lipid Meter (bundled free) + The Thin Book of Fat. Measure, understand, act — backed by a Biological Age Score that updates with every reading.',
-  price: 14900, // £149
+  price: 9900, // £99
   priceId: process.env.NEXT_PUBLIC_KIT_PRICE_ID || 'price_meo_starter_placeholder',
   features: [
     {
@@ -111,10 +111,10 @@ export const KIT_PRODUCT: KitProduct = {
 // There WAS a £295 "Metabolic Coach" add-on here (40-minute onboarding
 // + two 30-minute follow-ups) which made Meo Coached £149 + £295 =
 // £444. It was built around a previous coach and, when the offer moved
-// to EoS, kept its old price and session structure under a new name.
+// to Eos, kept its old price and session structure under a new name.
 //
 // It is gone, and it is not coming back as a second coaching SKU. The
-// site sells ONE coaching offer: the EoS programme ladder in
+// site sells ONE coaching offer: the Eos programme ladder in
 // lib/programmes.ts, whose entry tier (Metabolic Optimisation, £850,
 // 6 sessions over 12 weeks) IS "Meo Coached". Two coaching products at
 // two prices with two session structures, both attributed to Dr Arup
@@ -185,7 +185,7 @@ export const KIT_LITE: KitAddon = {
 // (Meo Starter) is the LEADING product; the KRAFT Test is LEGACY but
 // still on offer. Copy must position it that way — it is the deeper,
 // clinical-grade companion test, never the lead CTA. Do not let it
-// compete with the £149 bundle on the homepage.
+// compete with the £99 bundle on the homepage.
 //
 // PRICED, BUT NOT PURCHASABLE ONLINE — by appointment (Eric, 2026-08-06).
 // Prices are published on the site (£397 / £897) but there is no cart
@@ -195,7 +195,7 @@ export const KIT_LITE: KitAddon = {
 //
 // Both tiers carry the complimentary 3-month Meo Enterprise
 // subscription — rendered by components/MeoEnterpriseBonus.tsx, which
-// the EoS coaching programmes share so the offer looks identical
+// the Eos coaching programmes share so the offer looks identical
 // wherever it appears.
 export const KRAFT_ENQUIRY_EMAIL = 'info@meterbolic.com';
 
@@ -311,9 +311,9 @@ export const FAQ_ITEMS = [
       'Meo AI does not diagnose, prescribe, or replace your doctor. It reads your history, identifies your biological patterns, and tells you clearly what it sees. When something is unusual, it recommends you see a healthcare professional. You are always in charge.',
   },
   {
-    question: '£149 — what does that actually get me?',
+    question: '£99 — what does that actually get me?',
     answer:
-      'MeO is here to be your companion lifelong, to help you to achieve optimal vitality and healthy ageing. As your first step in this journey, you enjoy 6 months of Meo AI (the world\'s first AI specialising in Metabolic Health), with the lipid meter, 10 lipid test strips (lancets & carry case), Dashboard, PDF Report and Biological Age Score calculations and your personal targets all bundled in. One private-clinic panel costs £80–£150, runs once, gives you just the raw numbers on paper. Meo costs £149, runs multiple times to track your progress as you make the MeO proposed changes, and pairs each reading with AI interpretation you can actually act on to improve yourself. Start the journey with our science at your beck and call.',
+      'MeO is here to be your companion lifelong, to help you to achieve optimal vitality and healthy ageing. As your first step in this journey, you enjoy 6 months of Meo AI (the world\'s first AI specialising in Metabolic Health), with the lipid meter, 10 lipid test strips (lancets & carry case), Dashboard, PDF Report and Biological Age Score calculations and your personal targets all bundled in. One private-clinic panel costs £80–£150, runs once, gives you just the raw numbers on paper. Meo costs £99, runs multiple times to track your progress as you make the MeO proposed changes, and pairs each reading with AI interpretation you can actually act on to improve yourself. Start the journey with our science at your beck and call.',
   },
   {
     question: 'Is this a medical device?',
@@ -354,7 +354,7 @@ export const FAQ_ITEMS = [
 
 // ─── Formatting helpers ──────────────────────────────────────────────
 
-/** Convert pence to a GBP display string. e.g. formatGBP(14900) → "£149" */
+/** Convert pence to a GBP display string. e.g. formatGBP(9900) → "£99" */
 export function formatGBP(pence: number): string {
   const pounds = pence / 100;
   return `£${Number.isInteger(pounds) ? pounds : pounds.toFixed(2)}`;

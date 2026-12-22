@@ -13,16 +13,50 @@ import { ArrowLeft, ArrowRight, Mail, Twitter, Linkedin, Instagram } from 'lucid
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
 import { PeopleCarousel } from '@/components/PeopleCarousel';
+import { FaqSection } from '@/components/FaqSection';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd, webPageLd } from '@/lib/seo';
+
+const PAGE_TITLE = 'About us: the team and science behind Meo | Meterbolic';
+const PAGE_DESCRIPTION =
+  'Meterbolic is the UK health-technology company behind Meo: at-home lipid and insulin-response testing, AI interpretation and coaching to prevent disease early.';
 
 export const metadata: Metadata = {
-  title: 'About — Meterbolic',
-  description:
-    "Learn about Meterbolic's mission to prevent chronic disease through metabolic health optimisation.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: '/about' },
+  openGraph: { type: 'website', url: '/about', siteName: 'Meterbolic', locale: 'en_GB', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
+
+// Answer-engine FAQ. Every answer is drawn from this page, /trust or
+// /how-it-works; nothing here is a new claim.
+const ABOUT_FAQ = [
+  {
+    q: 'What does Meterbolic do?',
+    a: 'Meterbolic builds Meo, an at-home metabolic intelligence system. A finger-prick lipid panel, glucose and ketone readings and a tape measure feed an AI that explains each result in plain English and tracks the trend. We also run the KRAFT insulin-response test and offer coaching with partner clinicians.',
+  },
+  {
+    q: 'What is Meterbolic\u2019s role compared with my doctor?',
+    a: 'We measure and interpret; clinicians diagnose and treat. Meo is a wellness and monitoring tool, not a diagnostic service. When a reading looks concerning it says so and points you to your GP, and our Practitioner Portal lets a clinician or coach you choose see the same trend.',
+  },
+  {
+    q: 'What is the science behind Meterbolic?',
+    a: 'Our approach is grounded in the work of Dr Joseph Kraft, who showed that insulin can be raised for years while glucose stays normal. We focus on the earliest measurable signals of that process: the insulin response, the triglyceride-to-HDL ratio and waist-to-height, tracked over time rather than in a single annual snapshot.',
+  },
+  {
+    q: 'Where is Meterbolic based?',
+    a: 'Meterbolic Health Ltd is a UK company and an ICO-registered data controller (reference ZC039400). Results are reported in the mmol/L units used by the NHS, and the kit ships from our UK shop.',
+  },
+  {
+    q: 'How do I contact the team?',
+    a: 'Email info@meterbolic.com for anything about Meo or the KRAFT test, and partner@meterbolic.com for clinics, coaches, employers and insurers. You can also book a call from the site.',
+  },
+] as const;
 
 const STATS = [
   { value: '85M+', label: 'Americans with prediabetes' },
-  { value: '88%', label: "Don't know they're metabolically unhealthy" },
+  { value: '88%', label: "Don’t know they’re metabolically unhealthy" },
   { value: '5–10×', label: 'Higher risk of chronic disease' },
 ] as const;
 
@@ -33,6 +67,7 @@ const STATS = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen" style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={[breadcrumbLd([{ name: 'About', path: '/about' }]), webPageLd('AboutPage', 'About Meterbolic', PAGE_DESCRIPTION, '/about')]} />
       <Navbar />
       <div className="px-5 sm:px-6 pt-20">
         <Link
@@ -62,13 +97,15 @@ export default function AboutPage() {
           Redefining <span style={{ color: C.primary }}>metabolic health</span>.
         </h1>
         <p className="text-base sm:text-lg max-w-2xl mx-auto" style={{ color: C.muted }}>
-          Science-backed solutions for preventing chronic disease.
+          Meterbolic is the UK company behind Meo: at-home testing of your lipids, glucose and insulin
+          response, explained in plain English and tracked over time. We measure and interpret so you
+          and your clinician can act years before a diagnosis.
         </p>
       </section>
 
       {/* Mission */}
       <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.pillFg }}>
             Our mission
           </p>
@@ -78,12 +115,12 @@ export default function AboutPage() {
           >
             Preventing disease <span style={{ color: C.primary }}>before it starts</span>.
           </h2>
-          <div className="space-y-5 text-base sm:text-lg" style={{ color: C.muted }}>
+          <div className="space-y-5 text-base sm:text-lg max-w-3xl" style={{ color: C.muted }}>
             <p>
-              Meterbolic was founded on the belief that metabolic dysfunction is at the root of most chronic diseases, and that by optimizing metabolism, we can prevent these conditions before they take hold.
+              Meterbolic was founded on the belief that metabolic dysfunction is at the root of most chronic diseases, and that by optimising metabolism, we can prevent these conditions before they take hold.
             </p>
             <p>
-              Our platform combines continuous glucose monitoring, advanced AI, and personalised coaching to help people understand and improve their metabolic health in real-time.
+              Our platform combines at-home metabolic testing, advanced AI, and personalised coaching to help people understand and improve their metabolic health in real time.
             </p>
           </div>
         </div>
@@ -91,7 +128,7 @@ export default function AboutPage() {
 
       {/* Statistics */}
       <section className="px-5 sm:px-6 py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
           {STATS.map((s) => (
             <div
               key={s.label}
@@ -123,7 +160,7 @@ export default function AboutPage() {
 
       {/* Science */}
       <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.pillFg }}>
             The science
           </p>
@@ -133,9 +170,9 @@ export default function AboutPage() {
           >
             Backed by <span style={{ color: C.primary }}>rigorous research</span>.
           </h2>
-          <div className="space-y-5 text-base sm:text-lg" style={{ color: C.muted }}>
+          <div className="space-y-5 text-base sm:text-lg max-w-3xl" style={{ color: C.muted }}>
             <p>
-              Our approach is grounded in the pioneering work of Dr. Joseph Kraft and decades of metabolic research. We&apos;ve developed proprietary algorithms that identify early markers of metabolic dysfunction often missed by conventional testing.
+              Our approach is grounded in the pioneering work of Dr Joseph Kraft and decades of metabolic research. We&rsquo;ve developed proprietary algorithms that identify early markers of metabolic dysfunction often missed by conventional testing.
             </p>
             <p>
               By focusing on hyperinsulinemia — the earliest detectable abnormality in metabolic health — we can intervene years before traditional diabetes markers appear.
@@ -146,7 +183,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="px-5 sm:px-6 py-20 text-center">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.pillFg }}>
             Ready to transform
           </p>
@@ -177,6 +214,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection items={ABOUT_FAQ} eyebrow="Questions people ask" />
 
       {/* Contact */}
       <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>

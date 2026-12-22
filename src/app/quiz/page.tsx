@@ -15,6 +15,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
+import { SHOP_URL } from '@/lib/siteLinks';
 import TrustBadge from '@/components/TrustBadge';
 
 const TOTAL_STEPS = 7;
@@ -272,7 +273,7 @@ export default function QuizPage() {
       </div>
 
       <section className="px-5 sm:px-6 py-12 sm:py-16">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <h1
             className="font-extrabold mb-3 leading-tight"
             style={{
@@ -282,7 +283,7 @@ export default function QuizPage() {
               textWrap: 'balance',
             }}
           >
-            Let&apos;s personalise your <span style={{ color: C.primary }}>test</span>.
+            Let&rsquo;s personalise your <span style={{ color: C.primary }}>test</span>.
           </h1>
           <p className="text-base mb-10" style={{ color: C.muted }}>
             Answer a few quick questions so we can recommend the right kit.
@@ -314,7 +315,7 @@ export default function QuizPage() {
                     Where should we send your personalised results?
                   </h2>
                   <p className="text-sm" style={{ color: C.muted }}>
-                    You&apos;ll get a short summary and next steps based on your answers.
+                    You&rsquo;ll get a short summary and next steps based on your answers.
                   </p>
                   {/* First step that asks for identifiable data — the
                       reassurance belongs here, not at the end. */}
@@ -351,7 +352,7 @@ export default function QuizPage() {
                       required
                     />
                   </div>
-                  <p className="text-xs" style={{ color: C.muted }}>We&apos;ll never share your details with third parties.</p>
+                  <p className="text-xs" style={{ color: C.muted }}>We&rsquo;ll never share your details with third parties.</p>
                 </div>
               )}
 
@@ -543,21 +544,21 @@ export default function QuizPage() {
                 className="font-extrabold mb-3 leading-tight"
                 style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(24px, 4vw, 32px)' }}
               >
-                We&apos;re analysing your answers.
+                We&rsquo;re analysing your answers.
               </h2>
               <p className="text-base mb-3" style={{ color: C.muted }}>
-                We&apos;ll send your personalised insights to your inbox shortly.
+                We&rsquo;ll send your personalised insights to your inbox shortly.
               </p>
               <p className="text-base mb-8" style={{ color: C.muted }}>
-                On the next screen, we&apos;ll show you the best starting test and collection method based on your answers.
+                Everything you need to start, from the cholesterol meter to continuous glucose sensors, is in the Meterbolic shop.
               </p>
-              <Link
-                href="/checkout"
+              <a
+                href={SHOP_URL}
                 className="inline-flex items-center justify-center gap-2 rounded-xl font-semibold px-8 py-3.5 text-base transition-opacity hover:opacity-90"
                 style={{ background: C.primary, color: C.primaryFg }}
               >
-                Continue to checkout <ArrowRight className="h-4 w-4" />
-              </Link>
+                Continue to the shop <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           )}
         </div>

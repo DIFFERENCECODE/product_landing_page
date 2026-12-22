@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd } from '@/lib/seo';
 import { LegalPageShell, LegalH2 } from '@/components/LegalPageShell';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: { absolute: 'Privacy policy | Meterbolic' },
   description:
-    'How Metabolic Health Ltd collects, uses, and protects your personal information.',
+    'How Meterbolic Health Ltd collects, uses and protects your personal information, including health readings logged in Meo.',
+  alternates: { canonical: '/privacy' },
   robots: { index: true, follow: true },
+  openGraph: { type: 'website', url: '/privacy', siteName: 'Meterbolic', locale: 'en_GB', title: 'Privacy policy | Meterbolic' },
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -19,10 +23,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbLd([{ name: 'Privacy policy', path: '/privacy' }])} />
     <LegalPageShell
       eyebrow="Legal"
       title="Privacy Policy"
-      lastUpdated="28 April 2026"
+      lastUpdated="11 November 2026"
     >
       {/* Pointer to the human-readable counterpart. /privacy is the
           binding notice; /trust is the same substance written to be
@@ -47,7 +53,7 @@ export default function PrivacyPage() {
       <section>
         <LegalH2>1. Who we are</LegalH2>
         <p>
-          Metabolic Health Ltd (&ldquo;we&rdquo;, &ldquo;us&rdquo;) operates
+          Meterbolic Health Ltd (&ldquo;we&rdquo;, &ldquo;us&rdquo;) operates
           shop.meterbolic.com, the Meo Metabolic Health Cholesterol Tracker shop.
           We are the data controller for personal information collected through
           this site. Contact:{' '}
@@ -88,6 +94,16 @@ export default function PrivacyPage() {
             <strong>Analytics</strong> — aggregate page-view counts via a
             privacy-respecting analytics provider. No cross-site tracking, no
             personal profiles.
+          </li>
+          <li>
+            <strong>Meo AI app</strong> — the app can connect to Apple Health,
+            Health Connect or Samsung Health with your permission, and stores
+            your chats with Meo and any food photos you add. To measure our
+            ads, the app uses the Meta SDK, which shares app events (such as
+            install and sign-up) and, only if you allow tracking on iPhone,
+            your device&rsquo;s advertising ID with Meta. We never share your
+            health data for advertising. We use Microsoft Clarity to understand
+            how the app is used, with sensitive content masked.
           </li>
         </ul>
       </section>
@@ -143,7 +159,7 @@ export default function PrivacyPage() {
           </a>{' '}
           with your request. We respond within 30 days. If you&rsquo;re unhappy
           with our response you can complain to the UK Information
-          Commissioner&apos;s Office at{' '}
+          Commissioner&rsquo;s Office at{' '}
           <a href="https://ico.org.uk/concerns/" className="underline">
             ico.org.uk/concerns
           </a>
@@ -170,5 +186,6 @@ export default function PrivacyPage() {
         </p>
       </section>
     </LegalPageShell>
+    </>
   );
 }

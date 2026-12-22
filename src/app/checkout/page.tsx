@@ -54,7 +54,7 @@ const LITE_PRICE = KIT_LITE.price / 100; // £29
 // ─── What "Meo Coached" is ────────────────────────────────────────────
 //
 // The Coached plan IS the affiliate's entry coaching programme — for the
-// unattributed funnel, EoS's Metabolic Optimisation. Its price, name,
+// unattributed funnel, Eos's Metabolic Optimisation. Its price, name,
 // duration and bullets are read from the coach offer (which reads them
 // from lib/programmes.ts). Nothing about the programme is restated here.
 //
@@ -171,7 +171,7 @@ function TrustStrip() {
     { icon: <Clock className="h-4 w-4" />, label: 'Ships in 72 hours' },
     { icon: <Shield className="h-4 w-4" />, label: '30-day money-back' },
     { icon: <Lock className="h-4 w-4" />, label: 'Secure Stripe checkout' },
-    { icon: <Check className="h-4 w-4" />, label: '£9.99 UK shipping' },
+    { icon: <Check className="h-4 w-4" />, label: 'Free UK shipping' },
   ];
   return (
     <div
@@ -323,7 +323,7 @@ function HeroProductCard() {
             actually act on.
           </p>
           <p className="text-xs mt-3 font-semibold tracking-wide" style={{ color: C.pillFg }}>
-            What&apos;s included
+            What&rsquo;s included
           </p>
         </div>
         <ul className="space-y-2.5">
@@ -614,7 +614,7 @@ function OrderSummary({
         {isEnquiry ? (
           <>
             <Mail className="h-3 w-3" />
-            Goes to the EoS programme inbox · no payment taken online
+            Goes to the Eos programme inbox · no payment taken online
           </>
         ) : (
           <>
@@ -917,7 +917,7 @@ export default function CheckoutPage() {
       <Navbar affiliate={affiliate ? { slug: affiliate.slug, name: affiliate.name } : null} />
 
       {/* Body */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-20 sm:pt-24 pb-32 md:pb-16">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 pt-20 sm:pt-24 pb-32 md:pb-16">
         {/* Back arrow CONTINUES the journey: it returns the visitor to
             the page they came from, or — for attributed traffic — to
             that affiliate's own landing page with attribution intact.
@@ -972,8 +972,8 @@ export default function CheckoutPage() {
         </p>
 
         {/* Tier toggle — three-pill switch matching /pricing tiers.
-            Lite (£29) is the downsell, Starter (£149) is the default,
-            Coached is the EoS entry programme — kit, AI and coaching in
+            Lite (£29) is the downsell, Starter (£99) is the default,
+            Coached is the Eos entry programme — kit, AI and coaching in
             one price, read from lib/programmes.ts.
             Order is cheapest → most premium so the eye reads naturally.
             Each pill wears the shared `.card-interactive` selected
@@ -987,7 +987,7 @@ export default function CheckoutPage() {
         >
           {([
             { id: 'lite' as const, label: 'Meo Lite', price: '£29' },
-            { id: 'starter' as const, label: 'Meo Starter', price: '£149' },
+            { id: 'starter' as const, label: 'Meo Starter', price: '£99' },
             {
               id: 'coached' as const,
               label: 'Meo Coached',
@@ -1214,7 +1214,7 @@ export default function CheckoutPage() {
               </section>
             )}
 
-            {/* ── The coaching programme (Dr Arup Sen · EoS) ──
+            {/* ── The coaching programme (Dr Arup Sen · Eos) ──
                 Coach identity comes from getAffiliateCoachOffer(); the
                 affiliate registry is the one source for the name, the
                 credential and the photo, and lib/programmes.ts is the
@@ -1304,7 +1304,7 @@ export default function CheckoutPage() {
               <h3 className="mb-1.5" style={{ color: C.fg }}>Shipping &amp; payment</h3>
               <p className="text-sm" style={{ color: C.muted }}>
                 Your email and shipping address are collected on the next step (Stripe Checkout).
-                We ship from London within 72 hours · £9.99 shipping · tracked delivery.
+                We ship from London within 72 hours · free tracked delivery.
               </p>
             </section>
             )}
@@ -1347,7 +1347,7 @@ export default function CheckoutPage() {
                   30-day &ldquo;start seeing, or send it back&rdquo; guarantee
                 </p>
                 <p className="text-sm" style={{ color: C.muted }}>
-                  Use Meo for 30 days. If you don&apos;t feel clearer and in control, return the device.
+                  Use Meo for 30 days. If you don&rsquo;t feel clearer and in control, return the device.
                   Full refund on the device. No questions asked.
                 </p>
               </div>

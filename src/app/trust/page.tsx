@@ -75,13 +75,20 @@ import {
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
 import { ICO, PRIVACY_EMAIL, PARTNER_EMAIL } from '@/lib/trust';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd, webPageLd } from '@/lib/seo';
+
+const PAGE_TITLE = 'Trust and data protection | Meterbolic';
+const PAGE_DESCRIPTION =
+  'How Meterbolic protects your health data: ICO-registered controller ZC039400, where data lives, what our AI does with it, and your rights under UK GDPR.';
 
 export const metadata: Metadata = {
-  title: 'Trust & Data Protection — Meterbolic',
-  description:
-    'How Meterbolic handles the most personal data you have. ICO-registered data controller (ZC039400) — certificate viewable in full. What we collect, where it lives, what our AI does and does not do with it, your rights under UK GDPR, and what we will never do.',
-  alternates: { canonical: '/trust' },
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
   robots: { index: true, follow: true },
+  alternates: { canonical: '/trust' },
+  openGraph: { type: 'website', url: '/trust', siteName: 'Meterbolic', locale: 'en_GB', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
 
 // ─── Small presentational helpers, local to this page ────────────────
@@ -105,7 +112,7 @@ function Section({
       className="px-5 sm:px-6 py-14 sm:py-20"
       style={deep ? { background: C.bgDeep } : undefined}
     >
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {eyebrow && (
           <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.pillFg }}>
             {eyebrow}
@@ -161,6 +168,7 @@ function Card({
 export default function TrustPage() {
   return (
     <main className="min-h-screen" style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={[breadcrumbLd([{ name: 'Trust', path: '/trust' }]), webPageLd('WebPage', 'Trust and data protection', PAGE_DESCRIPTION, '/trust')]} />
       <Navbar />
 
       {/* Back to home — same treatment as /partners */}
@@ -204,7 +212,7 @@ export default function TrustPage() {
              verify in ten seconds. ─────────────────────────────────── */}
       <section className="px-5 sm:px-6 pb-14 sm:pb-20">
         <div
-          className="max-w-3xl mx-auto rounded-2xl p-6 sm:p-8"
+          className="max-w-6xl mx-auto rounded-2xl p-6 sm:p-8"
           style={{
             background: `linear-gradient(140deg, ${C.bgCard}, rgba(164,214,94,0.10))`,
             border: `1px solid ${C.primary}`,
@@ -438,7 +446,7 @@ export default function TrustPage() {
       <Section
         id="ai"
         eyebrow="The AI questions"
-        title="What Meo does with your data — and what it doesn't."
+        title="What Meo does with your data — and what it doesn’t."
       >
         <p>
           These are the questions people actually want answered about an AI health
@@ -674,7 +682,7 @@ export default function TrustPage() {
         id="not-claimed"
         deep
         eyebrow="Honesty section"
-        title="What we don't claim."
+        title="What we don’t claim."
       >
         <p>
           Trust pages tend to imply more than they say. Here is what we are not

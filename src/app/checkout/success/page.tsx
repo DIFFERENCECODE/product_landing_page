@@ -64,10 +64,23 @@ function SuccessContent() {
     }
 
     fetch(`/api/kit-checkout?session_id=${encodeURIComponent(sessionId)}`)
+      // Purchase: the conversion event the Meta Sales campaign optimises
+      // against. Fired once the receipt confirms a real completed order.
       .then((r) => r.json())
       .then((data: SessionData & { error?: string }) => {
         if (data.error) throw new Error(data.error);
         setSession(data);
+        // Gated on paymentStatus, and fired only once the receipt confirms a
+        // real order. Firing on page load would count abandoned or replayed
+        // visits as purchases and teach Meta the wrong thing.
+        const fbq = (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq;
+        if (typeof fbq === "function" && data.paymentStatus === "paid") {
+          fbq("track", "Purchase", {
+            value: (data.amountTotal ?? 9900) / 100,
+            currency: (data.currency || "gbp").toUpperCase(),
+            content_name: "Metabolic Health Cholesterol Tracker",
+          });
+        }
       })
       .catch((err: unknown) => {
         setLoadError(
@@ -126,7 +139,7 @@ function SuccessContent() {
 
   return (
     <PageShell>
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="space-y-6">
         {/* ── Receipt card ── */}
         <div className="card text-center">
           <CheckCircle
@@ -270,7 +283,7 @@ function PageShell({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
       </nav>
-      <div className="max-w-4xl mx-auto px-6 py-16">{children}</div>
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 py-16">{children}</div>
     </div>
   );
 }

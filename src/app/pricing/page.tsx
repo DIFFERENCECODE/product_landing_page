@@ -6,7 +6,7 @@
 // fetch.
 //
 // Three tiers — Lite / Starter / Coached. Lite and Starter link into
-// /checkout; Coached is the EoS entry coaching programme, so it links to
+// /checkout; Coached is the Eos entry coaching programme, so it links to
 // /coaching and is arranged by enquiry. Its price and bullets are read
 // from lib/programmes.ts and never restated here.
 // ─────────────────────────────────────────────────────────────────────
@@ -33,9 +33,13 @@ const COACHED_PROGRAMME = DEFAULT_COACH_OFFER?.programme;
 export const metadata: Metadata = {
   title: 'Pricing — Meo',
   description:
-    `Three ways in. Same destination. Meo Lite (£29), Meo Starter (£149), and Meo Coached${
+    `Three ways in. Same destination. Meo Lite (£29), Meo Starter (£99), and Meo Coached${
       COACHED_PROGRAMME ? ` (${formatProgrammePrice(COACHED_PROGRAMME)})` : ''
     }.`,
+  // Legacy buy page (2026-12-02): purchasing moved to shop.meterbolic.com and
+  // nothing links here any more, so keep it out of the index.
+  alternates: { canonical: '/pricing' },
+  robots: { index: false, follow: true },
 };
 
 interface Plan {
@@ -201,7 +205,7 @@ export default function PricingPage() {
             card, and its CTA is a mailto to info@meterbolic.com, the
             same pattern the /coaching programme cards use. */}
         <div
-          className="max-w-3xl mx-auto mt-14 rounded-2xl p-7 text-center"
+          className="max-w-6xl mx-auto mt-14 rounded-2xl p-7 text-center"
           style={{ background: C.bgCard, border: `1px solid ${C.border}` }}
         >
           <p className="text-xs font-semibold tracking-wide mb-2" style={{ color: C.pillFg }}>
@@ -224,7 +228,7 @@ export default function PricingPage() {
             </span>
           </div>
           <p className="text-sm leading-relaxed mb-5" style={{ color: C.muted }}>
-            Meterbolic&apos;s original diagnostic — a measured glucose challenge with serial
+            Meterbolic&rsquo;s original diagnostic — a measured glucose challenge with serial
             insulin readings, run through a certified clinic or as a home kit. Not sold online:
             it is booked by appointment with our team.
           </p>

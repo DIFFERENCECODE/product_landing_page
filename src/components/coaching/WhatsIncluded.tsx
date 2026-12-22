@@ -38,7 +38,7 @@ const ITEMS = [
 export default function WhatsIncluded() {
   return (
     <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bg }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div
           className="rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-[280px_1fr]"
           style={{ background: C.bgCard, border: `1px solid ${C.border}` }}

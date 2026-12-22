@@ -61,7 +61,7 @@ interface SalesFunnelProps {
   tiers: readonly Tier[];
   /**
    * Small print under the tier heading. Supplied by the registry
-   * (getAffiliateOffer) so an affiliate with FIRM prices — EoS, whose
+   * (getAffiliateOffer) so an affiliate with FIRM prices — Eos, whose
    * programmes are live introductory prices — is not captioned with
    * the generic "indicative pricing" caveat.
    */
@@ -286,13 +286,13 @@ function StickyMobileCTA({ tiers }: { tiers: readonly Tier[] }) {
 }
 
 // Affiliate partnership band — surfaces the affiliate logo and featured
-// practitioner (SCRUM-8 AC 3: Arup Sen image + EoS logo). Only rendered
+// practitioner (SCRUM-8 AC 3: Arup Sen image + Eos logo). Only rendered
 // for affiliate entries.
 function AffiliateBand({ affiliate }: { affiliate: AffiliateEntry }) {
   const pr = affiliate.practitioner;
   return (
     <section className="px-5 sm:px-6 py-12 sm:py-16" style={{ background: C.bgDeep, borderBottom: `1px solid ${C.border}` }}>
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="flex flex-col items-center text-center mb-8">
           <p className="text-xs font-semibold tracking-wide mb-4" style={{ color: C.pillFg }}>
             IN PARTNERSHIP WITH
@@ -366,7 +366,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
           <video aria-hidden autoPlay loop muted playsInline className="pointer-events-none absolute inset-0 w-full h-full object-cover" src="/liquid-metal.mp4" />
           <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'rgba(0,0,0,0.55)' }} />
 
-          <div className="relative max-w-4xl mx-auto w-full text-center">
+          <div className="relative max-w-6xl mx-auto w-full text-center">
             {isAffiliate && (
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium mb-6" style={{ background: C.pill, color: C.pillFg }}>
                 <Activity className="h-3.5 w-3.5" />
@@ -405,7 +405,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
 
             <p className="text-lg" style={{ color: C.muted }}>
               In clinical alignment with{' '}
-              <Link href="/partners" className="underline" style={{ color: C.pillFg }}>world leading scientists and physicians</Link>
+              <Link href="/partners" className="underline" style={{ color: C.pillFg }}>world-leading scientists and physicians</Link>
             </p>
           </div>
         </section>
@@ -415,7 +415,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
 
         {/* WHY — sourced stats */}
         <section className="py-16 sm:py-24 px-5 sm:px-6">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <h2 className="font-bold mb-5 leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 40px)', textWrap: 'balance' }}>
                 Metabolic dysfunction is common — and quietly progressive.
@@ -445,7 +445,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
 
         {/* THE LOOP */}
         <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="font-bold leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 38px)', textWrap: 'balance' }}>
                 Test. Interpret. Track.
@@ -503,7 +503,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
 
         {/* MEO AI CONVERSATION */}
         <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-14 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-14 items-center">
             <div>
               <h2 className="font-bold mb-5 leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 40px)', textWrap: 'balance' }}>
                 Plain English, not a printout.
@@ -519,7 +519,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
 
         {/* WHAT'S IN THE BOX */}
         <section className="py-16 sm:py-24 px-5 sm:px-6">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="font-bold mb-3 leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 38px)', textWrap: 'balance' }}>
                 What ships in the box.
@@ -602,7 +602,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-10">
               <p className="text-xs font-semibold tracking-wide mb-3" style={{ color: C.pillFg }}>FOR CLINICS &amp; PRACTITIONERS</p>
-              <h2 className="font-bold mb-3 leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 40px)', textWrap: 'balance' }}>MeO Care.</h2>
+              <h2 className="font-bold mb-3 leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 40px)', textWrap: 'balance' }}>Meo Care.</h2>
               <p className="text-base sm:text-lg max-w-2xl mx-auto" style={{ color: C.muted }}>
                 Run Meo inside your practice. Same lab-grade meter, same AI interpretation, same Biological Age Score — delivered to your patients with your branding, your clinical context, and your follow-up.
               </p>
@@ -633,7 +633,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
               {/* Practitioner column — driven ENTIRELY by the affiliate
                   registry. This used to hard-code Dr Arup Sen's name,
                   credential and a verbatim copy of his quote, so every
-                  affiliate funnel (Fiori, Arup) rendered EoS's principal
+                  affiliate funnel (Fiori, Arup) rendered Eos's principal
                   and the site carried three spellings of one credential.
                   No practitioner → a generic Meterbolic panel, never a
                   substitute practitioner. */}
@@ -666,7 +666,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
                   <a href="mailto:partner@meterbolic.com?subject=MeO%20Care%20enquiry" className="inline-flex items-center gap-2 rounded-xl font-semibold px-5 py-3 text-sm transition-opacity hover:opacity-90" style={{ background: C.primary, color: C.primaryFg }}>
                     <Mail className="h-4 w-4" />partner@meterbolic.com<ArrowRight className="h-4 w-4" />
                   </a>
-                  {/* /partners carries the EoS partner spotlight, so it
+                  {/* /partners carries the Eos partner spotlight, so it
                       is a rival link inside another affiliate's funnel.
                       Unattributed visitors still get it. */}
                   {!affiliate && (
@@ -696,7 +696,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
 
         {/* FAQ */}
         <section className="py-16 sm:py-24 px-5 sm:px-6" style={{ background: C.bgDeep }}>
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="font-bold leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 38px)' }}>Three things people ask first.</h2>
             </div>
@@ -716,7 +716,7 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
 
         {/* CLOSING CTA */}
         <section className="py-20 px-5 sm:px-6 text-center">
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <h2 className="font-bold mb-4 leading-tight" style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 44px)', textWrap: 'balance' }}>
               See the trend, <span style={{ color: C.primary }}>not just the number</span>.
             </h2>
@@ -738,14 +738,14 @@ export default function SalesFunnel({ affiliate, vertical, tiers, pricingNote, u
             on the line as much as ours. Certificate surfaced here rather
             than left to the footer. */}
         <section className="py-12 px-5 sm:px-6">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <TrustBadge variant="panel" audience="user" />
           </div>
         </section>
 
         {/* SOURCES */}
         <section id="sources" className="py-12 px-5 sm:px-6" style={{ background: C.bgDeep, borderTop: `1px solid ${C.border}` }}>
-          <div className="max-w-3xl mx-auto text-xs" style={{ color: C.muted }}>
+          <div className="max-w-6xl mx-auto text-xs" style={{ color: C.muted }}>
             <p className="font-semibold mb-3" style={{ color: C.fg }}>Sources</p>
             <ol className="space-y-2 list-decimal list-inside">
               <li>

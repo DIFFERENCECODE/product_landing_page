@@ -208,7 +208,7 @@ export function PeopleCarousel() {
   };
 
   return (
-    <section className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
+    <section id="team" className="scroll-mt-24 px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
       <div className="max-w-6xl mx-auto">
         <p className="text-xs font-semibold tracking-wide mb-3 text-center" style={{ color: C.pillFg }}>
           The team behind Meterbolic

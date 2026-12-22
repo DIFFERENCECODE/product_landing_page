@@ -96,7 +96,7 @@ export default async function OGImage() {
             letterSpacing: -1,
           }}
         >
-          <div style={{ display: 'flex' }}>See what your cholesterol</div>
+          <div style={{ display: 'flex' }}>See what your metabolism</div>
           <div style={{ display: 'flex' }}>
             is&nbsp;<span style={{ color: '#a4d65e' }}>actually</span>&nbsp;telling you.
           </div>
@@ -113,7 +113,7 @@ export default async function OGImage() {
             lineHeight: 1.4,
           }}
         >
-          A 3-minute finger-prick + Meo AI interpretation. Your metabolic picture, read aloud daily.
+          Insulin, glucose and lipids tested at home, read by Meo AI in plain English.
         </div>
 
         {/* Footer */}
@@ -146,7 +146,7 @@ export default async function OGImage() {
               fontSize: 22,
             }}
           >
-            Get Meo · £197
+            Shop Meo
           </div>
         </div>
       </div>

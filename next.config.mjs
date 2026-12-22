@@ -30,9 +30,23 @@ const nextConfig = {
   // Static assets (/_next/...) and API responses keep their default
   // cache directives — only HTML routes are affected here.
   async headers() {
+    // Read back on 2026-12-13 from the compiled routes of the build of 8 December 2026
+    // (.next.bak-price-20261209-150818/routes-manifest.json): the four rules that build had.
     return [
       {
-        source: '/:path((?!_next|api).*)',
+        source: '/email/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/models/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
+        source: '/vendor/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
+        source: '/:path((?!_next|api|email|models|vendor).*)',
         headers: [
           {
             key: 'Cache-Control',

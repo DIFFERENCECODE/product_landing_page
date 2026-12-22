@@ -6,7 +6,7 @@
 // LEADING product; the KRAFT Test is LEGACY but still on offer. This
 // page therefore reads as "the deeper clinical test we also run", and
 // every route out of it either goes to the enquiry form or back to the
-// £149 bundle — it never competes with the bundle head-on.
+// £99 bundle — it never competes with the bundle head-on.
 //
 // The KRAFT Test is NOT purchasable online (Eric, 2026-08-06): no
 // price, no Stripe button. Every CTA is a `mailto:` to
@@ -29,16 +29,53 @@ import {
 } from 'lucide-react';
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
+import { SHOP_URL } from '@/lib/siteLinks';
 import { KraftCurve } from '@/components/Visuals';
 import { MeoEnterpriseBonus } from '@/components/MeoEnterpriseBonus';
 import { KraftPricingCards } from '@/components/KraftPricingCards';
 import { KRAFT_ENQUIRY_EMAIL, KRAFT_FROM_PRICE, KRAFT_TEST_MAILTO } from '@/lib/kitProducts';
+import { FaqSection } from '@/components/FaqSection';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd, serviceLd } from '@/lib/seo';
+
+const PAGE_TITLE = 'The KRAFT test: insulin response testing in the UK | Meterbolic';
+const PAGE_DESCRIPTION =
+  'The KRAFT test measures your insulin response to a glucose challenge and shows insulin resistance years before glucose tests. Clinic or home kit by appointment.';
 
 export const metadata: Metadata = {
-  title: 'The KRAFT Test — Meterbolic',
-  description:
-    'Dr Joseph Kraft’s insulin-response test, run outside the lab. A glucose challenge with serial insulin readings that reveals insulin resistance years before a fasting glucose test does. Available through certified clinics and as a home kit.',
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: '/kraft-test' },
+  openGraph: { type: 'website', url: '/kraft-test', siteName: 'Meterbolic', locale: 'en_GB', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
+
+const KRAFT_FAQ = [
+  {
+    q: 'What is the KRAFT test?',
+    a: 'An oral glucose tolerance test with insulin measured at timed intervals, not just glucose. The shape of your insulin curve is read against the response patterns Dr Joseph Kraft described and returned as a plain-English report.',
+  },
+  {
+    q: 'How is it different from an HbA1c or fasting glucose test?',
+    a: 'Those tests measure glucose, which the body can hold in range for years by producing more insulin. The KRAFT test measures the insulin itself, so it can show that compensation while it is still reversible by ordinary means.',
+  },
+  {
+    q: 'Do I need to fast?',
+    a: 'Yes. The glucose challenge is taken fasted, usually first thing in the morning. We confirm the exact preparation when your appointment is booked.',
+  },
+  {
+    q: 'Can I buy the KRAFT test online?',
+    a: 'No. It is arranged by appointment with our team, who confirm availability and whether a certified clinic or the home kit is the right route before anything is paid. Email info@meterbolic.com to enquire.',
+  },
+  {
+    q: 'Is the result a diagnosis?',
+    a: 'No. The KRAFT test is an insulin-response assessment intended to inform you and your healthcare professional. It does not diagnose diabetes or any other condition and does not replace testing or advice from your GP.',
+  },
+  {
+    q: 'Where can I take it?',
+    a: 'Either through a practitioner in the Meterbolic network or as a mail-in home kit for people who are not near a clinic. Which route is open to you depends on where you are; we confirm when you enquire.',
+  },
+] as const;
 
 // What the test actually is — the four things a visitor needs to
 // understand before they enquire.
@@ -89,6 +126,17 @@ const CHANNELS = [
 export default function KraftTestPage() {
   return (
     <main className="min-h-screen flex flex-col" style={{ background: C.bg, color: C.fg }}>
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'The KRAFT Test', path: '/kraft-test' }]),
+          serviceLd({
+            name: 'The KRAFT Test',
+            description: PAGE_DESCRIPTION,
+            path: '/kraft-test',
+            serviceType: 'Insulin response assessment (oral glucose tolerance test with serial insulin readings)',
+          }),
+        ]}
+      />
       <Navbar />
 
       <div className="px-5 sm:px-6 pt-20">
@@ -119,7 +167,7 @@ export default function KraftTestPage() {
           The <span style={{ color: C.primary }}>KRAFT Test</span>.
         </h1>
         <p className="text-base sm:text-lg max-w-2xl mx-auto" style={{ color: C.muted }}>
-          The insulin-response test behind the science — Dr Joseph Kraft&apos;s method, run outside
+          The insulin-response test behind the science — Dr Joseph Kraft&rsquo;s method, run outside
           the lab.
         </p>
 
@@ -156,7 +204,7 @@ export default function KraftTestPage() {
       {/* The curve */}
       <section className="px-5 sm:px-6 pb-16">
         <div
-          className="max-w-3xl mx-auto rounded-2xl p-5 sm:p-7"
+          className="max-w-6xl mx-auto rounded-2xl p-5 sm:p-7"
           style={{ background: C.bgCard, border: `1px solid ${C.border}` }}
         >
           <div className="flex items-baseline justify-between mb-3">
@@ -221,7 +269,7 @@ export default function KraftTestPage() {
           a primary-tinted border rather than a "most popular" badge, and
           both CTAs are mailto rather than checkout. */}
       <section id="pricing" className="scroll-mt-24 px-5 sm:px-6 py-16 sm:py-24">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <p className="text-xs font-semibold tracking-wide mb-3 text-center" style={{ color: C.pillFg }}>
             The two options
           </p>
@@ -237,7 +285,7 @@ export default function KraftTestPage() {
             The test, or the test and a plan
           </h2>
           <p className="text-center text-sm sm:text-base mb-10 max-w-2xl mx-auto" style={{ color: C.muted }}>
-            Both are booked by appointment — there is no online checkout. Email us and we&apos;ll
+            Both are booked by appointment — there is no online checkout. Email us and we&rsquo;ll
             arrange a slot and confirm the right route for you.
           </p>
 
@@ -253,7 +301,7 @@ export default function KraftTestPage() {
 
       {/* Where you take it */}
       <section className="px-5 sm:px-6 pb-16 sm:pb-24" style={{ background: C.bgDeep }}>
-        <div className="max-w-5xl mx-auto pt-16 sm:pt-24">
+        <div className="max-w-6xl mx-auto pt-16 sm:pt-24">
           <h2
             className="font-extrabold mb-3 text-center leading-tight"
             style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 42px)' }}
@@ -262,7 +310,7 @@ export default function KraftTestPage() {
           </h2>
           <p className="text-center text-sm sm:text-base mb-10 max-w-2xl mx-auto" style={{ color: C.muted }}>
             Both options above can be run either way. Which route is open to you depends on where
-            you are — we&apos;ll confirm when you enquire.
+            you are — we&rsquo;ll confirm when you enquire.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {CHANNELS.map((ch) => {
@@ -293,10 +341,10 @@ export default function KraftTestPage() {
         </div>
       </section>
 
-      {/* Where it sits next to Meo — keeps the £149 bundle the lead */}
+      {/* Where it sits next to Meo — keeps the £99 bundle the lead */}
       <section className="px-5 sm:px-6 pb-16 sm:pb-24">
         <div
-          className="max-w-3xl mx-auto rounded-2xl p-7 sm:p-9"
+          className="max-w-6xl mx-auto rounded-2xl p-7 sm:p-9"
           style={{ background: C.bgCard, border: `1px solid ${C.border}` }}
         >
           <h2
@@ -306,7 +354,7 @@ export default function KraftTestPage() {
             Where this sits next to Meo
           </h2>
           <p className="text-sm sm:text-base leading-relaxed mb-4" style={{ color: C.muted }}>
-            <strong style={{ color: C.fg }}>Meo Starter (£149)</strong> is where most people begin.
+            <strong style={{ color: C.fg }}>Meo</strong> is where most people begin.
             It is the at-home system: the lipid meter, six months of Meo AI, and a Biological Age
             Score that updates every time you take a reading. It is designed to be run again and
             again, so you watch a trend rather than a snapshot.
@@ -317,20 +365,20 @@ export default function KraftTestPage() {
             pattern inferred from lipids over time. It is the test the science of Meterbolic was
             built on, and it remains available for people who want the full picture in one sitting.
           </p>
-          <Link
-            href="/pricing"
+          <a
+            href={SHOP_URL}
             className="inline-flex items-center gap-2 text-sm font-semibold hover:underline"
             style={{ color: C.primary }}
           >
-            Compare the Meo plans <ArrowRight className="h-4 w-4" />
-          </Link>
+            Get Meo from the shop <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
 
       {/* Closing enquiry CTA — mailto, same pattern as /coaching. */}
       <section id="enquire" className="px-5 sm:px-6 py-16 sm:py-24" style={{ background: C.bgDeep }}>
         <div
-          className="max-w-2xl mx-auto rounded-2xl p-7 sm:p-10 text-center"
+          className="max-w-6xl mx-auto rounded-2xl p-7 sm:p-10 text-center"
           style={{ background: C.bgCard, border: `1px solid ${C.border}` }}
         >
           <h2
@@ -341,7 +389,7 @@ export default function KraftTestPage() {
           </h2>
           <p className="text-sm sm:text-base mb-6" style={{ color: C.muted }}>
             The KRAFT Test is by appointment — arranged directly with our team rather than bought
-            off the shelf. Email us and we&apos;ll confirm a slot, the right route for you
+            off the shelf. Email us and we&rsquo;ll confirm a slot, the right route for you
             (certified clinic or home kit), and which of the two options fits.
           </p>
           <div className="mb-7 flex justify-center">
@@ -363,6 +411,8 @@ export default function KraftTestPage() {
           </p>
         </div>
       </section>
+
+      <FaqSection items={KRAFT_FAQ} eyebrow="Questions people ask" />
 
       {/* Medical disclaimer — this page describes a diagnostic test, so
           it carries the caveat explicitly rather than relying on the

@@ -193,7 +193,7 @@ export function subscribeWelcomeText({ email, firstName }: WelcomeArgs): string 
     '· The Meter — UK & EU registered Digital Lipid Meter',
     '· Meo AI — plain-English interpretation of every reading',
     '',
-    'Six months of metabolic visibility, one bundle, £149.',
+    'Six months of metabolic visibility, one bundle, £99.',
     '30-day money-back guarantee, free retest at month six.',
     '',
     'See the system: https://meterbolic.com/?ref=welcome-email',

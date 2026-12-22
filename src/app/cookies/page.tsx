@@ -1,14 +1,20 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd } from '@/lib/seo';
 import { LegalPageShell, LegalH2 } from '@/components/LegalPageShell';
 
 export const metadata: Metadata = {
-  title: 'Cookies Policy — Meo by Meterbolic',
-  description: 'How Metabolic Health Ltd uses cookies on meterbolic.com.',
+  title: { absolute: 'Cookies policy | Meterbolic' },
+  description: 'How Meterbolic Health Ltd uses cookies and similar technologies on meterbolic.com, and how to control them.',
+  alternates: { canonical: '/cookies' },
   robots: { index: true, follow: true },
+  openGraph: { type: 'website', url: '/cookies', siteName: 'Meterbolic', locale: 'en_GB', title: 'Cookies policy | Meterbolic' },
 };
 
 export default function CookiesPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbLd([{ name: 'Cookies policy', path: '/cookies' }])} />
     <LegalPageShell
       eyebrow="Legal"
       title="Cookies Policy"
@@ -140,5 +146,6 @@ export default function CookiesPage() {
         </p>
       </section>
     </LegalPageShell>
+    </>
   );
 }

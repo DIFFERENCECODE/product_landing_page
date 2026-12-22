@@ -2,14 +2,13 @@
 // /services — what's actually included in a Meo Starter purchase.
 // Replaces the previous content (migrated from diff/site) which sold
 // 6 generic metabolic-health services that don't correspond to the
-// £149 storefront product. Visitors clicking "Services" in the nav
+// £99 storefront product. Visitors clicking "Services" in the nav
 // now see the concrete deliverables that ship with their order.
 // ─────────────────────────────────────────────────────────────────────
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowLeft,
-  ArrowRight,
   Activity,
   Brain,
   BookOpen,
@@ -19,12 +18,48 @@ import {
 } from 'lucide-react';
 import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
+import { FaqSection } from '@/components/FaqSection';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd, webPageLd } from '@/lib/seo';
+
+const PAGE_TITLE = 'What is included with Meo: meter, AI, manual, score | Meterbolic';
+const PAGE_DESCRIPTION =
+  'What you get with Meo: a CE-marked home lipid meter, six months of Meo AI, the Thin Book of Fat, a Biological Age Score, a free retest and a 30-day guarantee.';
 
 export const metadata: Metadata = {
-  title: "What's included",
-  description:
-    "Every Meo Starter ships with the lipid meter, six months of Meo AI access, the action manual, your Biological Age Score, a free retest at month six, and a 30-day money-back guarantee.",
+  title: { absolute: PAGE_TITLE },
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: '/services' },
+  openGraph: { type: 'website', url: '/services', siteName: 'Meterbolic', locale: 'en_GB', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: PAGE_TITLE, description: PAGE_DESCRIPTION },
 };
+
+const SERVICES_FAQ = [
+  {
+    q: 'What is in the box?',
+    a: 'The Digital Lipid Meter with 10 test strips, lancets and a carry case, plus digital access to Meo AI and The Thin Book of Fat. Extra strips and other consumables are sold separately in the shop.',
+  },
+  {
+    q: 'How long does Meo AI access last?',
+    a: 'Six months are included with the Starter bundle. During that time every reading you log is interpreted, trended and compared with your own baseline, and your Biological Age Score updates with each test.',
+  },
+  {
+    q: 'What is the free retest at month six?',
+    a: 'A second reading six months in, so your progress is measured against your baseline rather than guessed. It is the simplest way to see whether what you changed has worked.',
+  },
+  {
+    q: 'What does the 30-day money-back guarantee cover?',
+    a: 'A refund on the device if you return it within 30 days. Your statutory cancellation rights under UK consumer law are unaffected by this voluntary guarantee.',
+  },
+  {
+    q: 'Where do I buy Meo?',
+    a: 'Kits and strips ship from shop.meterbolic.com. The Meo AI app is free to download on the App Store and Google Play, and the same account works on the web at meo.meterbolic.com.',
+  },
+  {
+    q: 'Is Meo a medical device?',
+    a: 'The lipid meter is a CE-marked instrument registered for home use in the UK and EU. Meo as a whole is a wellness and monitoring system: it does not diagnose, treat, cure or prevent any disease. Talk to your GP about your results.',
+  },
+] as const;
 
 const INCLUDED = [
   {
@@ -43,7 +78,7 @@ const INCLUDED = [
     icon: BookOpen,
     title: 'The Thin Book of Fat (digital)',
     body:
-      "Marina Young's action manual — the source Meo AI references when it talks to you. Ask the author your questions directly through Meo; answers come back in chat. Yours to keep.",
+      "Marina Young’s action manual — the source Meo AI references when it talks to you. Ask the author your questions directly through Meo; answers come back in chat. Yours to keep.",
   },
   {
     icon: BarChart2,
@@ -61,13 +96,14 @@ const INCLUDED = [
     icon: Heart,
     title: '30-day money-back guarantee',
     body:
-      "Use Meo for 30 days. If the system isn't for you, send the device back for a full refund on the device, no questions asked. Statutory rights within 14 days are unaffected by this voluntary guarantee.",
+      "Use Meo for 30 days. If the system isn’t for you, send the device back for a full refund on the device, no questions asked. Statutory rights within 14 days are unaffected by this voluntary guarantee.",
   },
 ] as const;
 
 export default function ServicesPage() {
   return (
     <main className="min-h-screen flex flex-col" style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={[breadcrumbLd([{ name: 'What you get', path: '/services' }]), webPageLd('WebPage', 'What is included with Meo', PAGE_DESCRIPTION, '/services')]} />
       <Navbar />
       <div className="px-5 sm:px-6 pt-20">
         <Link
@@ -83,7 +119,7 @@ export default function ServicesPage() {
       {/* Hero */}
       <section className="px-5 sm:px-6 pt-4 sm:pt-6 pb-8 text-center">
         <p className="text-xs font-semibold tracking-wide mb-4" style={{ color: C.pillFg }}>
-          What you get for £149
+          What you get with Meo
         </p>
         <h1
           className="font-extrabold mb-5 leading-tight max-w-3xl mx-auto"
@@ -133,39 +169,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-5 sm:px-6 py-20">
-        <div className="max-w-2xl mx-auto flex flex-col items-center text-center">
-          <h2
-            className="font-extrabold mb-4 leading-tight text-center w-full"
-            style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(28px, 4vw, 40px)', textWrap: 'balance' }}
-          >
-            Six months. <span style={{ color: C.primary }}>One bundle</span>.
-          </h2>
-          <p className="text-base mb-8 text-center w-full" style={{ color: C.muted }}>
-            See the trend, not just the number.
-          </p>
-          <div className="w-full flex flex-col items-center justify-center gap-3">
-            <Link
-              href="/checkout"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl font-semibold px-10 py-4 text-base transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a4d65e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c4a40]"
-              style={{ background: C.primary, color: C.primaryFg }}
-            >
-              Get Meo · £149 <ArrowRight className="h-4 w-4" />
-            </Link>
-            <p className="text-xs" style={{ color: C.muted, opacity: 0.75 }}>
-              30-day money-back · Free returns
-            </p>
-            <Link
-              href="/pricing"
-              className="text-sm hover:underline"
-              style={{ color: C.muted }}
-            >
-              or compare plans
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FaqSection items={SERVICES_FAQ} eyebrow="Questions people ask" />
+
+      {/* Closing CTA removed 2026-12-02: purchasing lives on shop.meterbolic.com (linked from the nav and footer). */}
 
       <Footer />
     </main>

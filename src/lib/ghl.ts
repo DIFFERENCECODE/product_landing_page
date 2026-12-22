@@ -1,7 +1,7 @@
 // Fire-and-forget push of a website lead to the GoHighLevel (Meterbolic)
 // location so it lands in the GHL unified inbox alongside chat + calendar.
-// Mirrors the Beehiiv integration pattern: never throws, never blocks the
-// user response. No-ops safely if GHL_PIT / GHL_LOCATION are unset.
+// Never throws, never blocks the user response. No-ops safely if
+// GHL_PIT / GHL_LOCATION are unset.
 
 type GhlLead = {
   firstName?: string | null;

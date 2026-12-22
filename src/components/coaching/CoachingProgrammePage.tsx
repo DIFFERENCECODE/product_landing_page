@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────
-// The metabolic coaching programme page (Dr Arup Sen · EoS Longevity).
+// The metabolic coaching programme page (Dr Arup Sen · Eos Longevity).
 //
 // Rendered at TWO routes, deliberately:
 //
@@ -43,11 +43,9 @@ import Compliance from '@/components/coaching/Compliance';
 import Faq from '@/components/coaching/Faq';
 import CtaClosing from '@/components/coaching/CtaClosing';
 import TrustBadge from '@/components/TrustBadge';
-import {
-  EOS_PROGRAMMES,
-  formatProgrammePrice,
-  EOS_PRINCIPAL,
-} from '@/lib/programmes';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd, serviceLd } from '@/lib/seo';
+import { EOS_PROGRAMMES, formatProgrammePrice, EOS_PRINCIPAL, EOS_PROGRAMME_URL } from '@/lib/programmes';
 
 /**
  * Shared page metadata. Both routes spread this and set their own
@@ -56,18 +54,43 @@ import {
  * The price range in the description is read from the programme SSOT so
  * a repricing cannot leave a stale figure in a search-results snippet.
  */
+const COACHING_TITLE = 'Metabolic health coaching with Dr Arup Sen | Meterbolic';
+const COACHING_DESCRIPTION =
+  `1:1 metabolic coaching from ${EOS_PRINCIPAL}, founder of Eos Longevity, ` +
+  `built on Meo's at-home lipid testing. Understand your trends and build habits ` +
+  `that last. Programmes from ${formatProgrammePrice(EOS_PROGRAMMES[0])}.`;
+
 export const COACHING_METADATA = {
-  title: 'Metabolic coaching — Meo × EoS',
-  description:
-    `Meo's CE-marked at-home lipid testing system, paired with 1:1 wellness ` +
-    `coaching from ${EOS_PRINCIPAL}, founder of EoS Longevity. Understand your ` +
-    `metabolic trends and build habits that last. Introductory programmes from ` +
-    `${formatProgrammePrice(EOS_PROGRAMMES[0])}.`,
+  title: { absolute: COACHING_TITLE },
+  description: COACHING_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    url: EOS_PROGRAMME_URL,
+    siteName: 'Meterbolic',
+    locale: 'en_GB',
+    title: COACHING_TITLE,
+    description: COACHING_DESCRIPTION,
+  },
+  twitter: { card: 'summary_large_image', title: COACHING_TITLE, description: COACHING_DESCRIPTION },
 } as const;
+
+// Structured data shared by both routes: the breadcrumb and the coaching
+// Service with one Offer per programme, priced from lib/programmes.ts.
+const COACHING_LD = [
+  breadcrumbLd([{ name: 'Coaching', path: EOS_PROGRAMME_URL }]),
+  serviceLd({
+    name: `Metabolic health coaching with ${EOS_PRINCIPAL} (Eos Longevity)`,
+    description: COACHING_DESCRIPTION,
+    path: EOS_PROGRAMME_URL,
+    serviceType: 'Metabolic health coaching',
+    offers: EOS_PROGRAMMES.map((p) => ({ name: p.name, priceGBP: p.priceGBP })),
+  }),
+];
 
 export default function CoachingProgrammePage() {
   return (
     <main className="min-h-screen flex flex-col" style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={COACHING_LD} />
       <Navbar />
       <Hero />
       <Coach />
@@ -82,7 +105,7 @@ export default function CoachingProgrammePage() {
           clinician's involvement, so "what happens to my data" is a
           live objection at exactly this point in the page. */}
       <section className="px-5 sm:px-6 pb-4">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <TrustBadge variant="panel" audience="user" />
         </div>
       </section>
