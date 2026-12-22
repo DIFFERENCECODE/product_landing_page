@@ -244,7 +244,7 @@ export default function ExitIntentModal() {
               Ask Meo AI anything
             </p>
             <p className="text-xs mt-1 leading-snug" style={{ color: C.muted }}>
-              The world&rsquo;s only Metabolic Conversational AI. Plain-English answers, anytime.
+              An AI assistant for your metabolic health. Plain-English answers, anytime.
             </p>
           </div>
         </div>

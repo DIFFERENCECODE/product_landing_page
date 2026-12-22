@@ -103,8 +103,8 @@ export function NewsletterSection() {
           Not ready to buy? Take two things on us.
         </h2>
         <p className="text-base mb-8 max-w-xl mx-auto" style={{ color: C.muted }}>
-          Join the Meo newsletter — instant access to a free book extract and the world&rsquo;s
-          only Metabolic Conversational AI. No spam, ever.
+          Join the Meo newsletter — instant access to a free book extract and Meo AI,
+          an AI assistant for your metabolic health. No spam, ever.
         </p>
 
         {/* Lead magnets — branded cards */}
@@ -159,7 +159,7 @@ export function NewsletterSection() {
                 Conversational AI
               </p>
               <p className="text-xs mt-1 leading-snug" style={{ color: C.muted }}>
-                The world&rsquo;s only Metabolic Conversational AI — plain-English answers.
+                An AI assistant for your metabolic health — plain-English answers.
               </p>
             </div>
           </div>
