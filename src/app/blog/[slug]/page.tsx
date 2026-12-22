@@ -158,6 +158,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         >
           Open the Meo app
         </a>
+        <Link href="/app" className="text-sm text-center hover:underline" style={{ color: C.muted }}>
+          What the Meo AI app does
+        </Link>
       </div>
     </div>
   );

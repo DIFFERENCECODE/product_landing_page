@@ -230,7 +230,7 @@ export const KRAFT_TEST: EnquiryProduct = {
   duration: 'One-off test · by appointment',
   includes: [
     'The full KRAFT insulin-response assessment — glucose challenge with serial insulin readings',
-    'Analysis on Meterbolic’s CE-IVD lateral-flow analyser',
+    'Analysis on Meterbolic’s lateral-flow analyser',
     'Your curve read against Dr Kraft’s response patterns',
     'A written report in plain English, reviewed before it reaches you',
     'A follow-up conversation to walk through what it means',
@@ -298,7 +298,7 @@ export const FAQ_ITEMS = [
   {
     question: 'How accurate is the meter?',
     answer:
-      'The BF-102 is a CE-marked clinical-grade lipid meter. But the real value of Meo is in the trend across hundreds of your own readings — small per-reading variance washes out in the pattern.',
+      'The BF-102 is a CE-marked lipid meter. But the real value of Meo is in the trend across hundreds of your own readings — small per-reading variance washes out in the pattern.',
   },
   {
     question: 'Is it hard to use?',
@@ -318,7 +318,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Is this a medical device?',
     answer:
-      'The lipid meter is a CE-marked clinical-grade instrument and one of only three lipid meters registered for Home Use in the UK & EU. Meo as a whole is a wellness and monitoring system — it is not intended to diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional for medical advice.',
+      'The lipid meter is a CE-marked instrument and one of only three lipid meters registered for Home Use in the UK & EU. Meo as a whole is a wellness and monitoring system — it is not intended to diagnose, treat, cure, or prevent any disease. Always consult a qualified healthcare professional for medical advice.',
   },
   {
     question: 'What can Meo AI actually do?',

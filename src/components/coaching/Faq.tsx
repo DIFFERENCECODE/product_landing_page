@@ -29,7 +29,7 @@ const FAQ = [
   },
   {
     q: 'Is the Meo device accurate?',
-    a: 'The Meo lipid meter is a CE-marked clinical-grade instrument. What matters most is the trend across repeated readings rather than any single result.',
+    a: 'The Meo lipid meter is a CE-marked instrument. What matters most is the trend across repeated readings rather than any single result.',
   },
 ] as const;
 

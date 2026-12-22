@@ -35,9 +35,9 @@ import { PhoneFrame } from '@/components/PhoneFrame';
 import { breadcrumbLd, webPageLd, SITE_URL, ORG_ID } from '@/lib/seo';
 import { SHOP_URL, MEO_APP_URL, PORTAL_URL, APP_STORE_URL, PLAY_STORE_URL } from '@/lib/siteLinks';
 
-const PAGE_TITLE = 'Meo AI app: metabolic health measured, explained and tracked | Meterbolic';
+const PAGE_TITLE = 'Meo AI: biological age app using your blood test | Meterbolic';
 const PAGE_DESCRIPTION =
-  'Log lipid and glucose readings or import a lab report, get your Biological Age Score and ask Meo AI what each number means. Free on iPhone, Android and the web.';
+  'Import a blood test and get a Biological Age Score, trends and plain-English answers from Meo AI. A wellness app for iPhone, Android and the web.';
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -54,6 +54,8 @@ export const metadata: Metadata = {
     'Meterbolic',
   ],
   alternates: { canonical: '/app' },
+  // Safari's install banner for the App Store listing.
+  itunes: { appId: '6762066841' },
   openGraph: {
     type: 'website',
     url: '/app',
@@ -89,7 +91,7 @@ const SHOT = {
   marketplace: { src: '/app/marketplace.webp', alt: 'Marketplace: consult with health experts, filter by specialism and book a consultation' },
   addData: { src: '/app/add-data.webp', alt: 'Add Data screen: log food, water, vitals or lab measurements' },
   you: { src: '/app/you.webp', alt: 'You tab: profile, saved posts, invite friends, and the settings that customise Meo' },
-  pro: { src: '/app/meo-ai-pro.webp', alt: 'Meo AI Pro: unlimited AI conversations, Biological Age and Kraft curve analysis, personalised recommendations, full message history and priority support' },
+  pro: { src: '/app/meo-ai-pro.webp', alt: 'Meo Pro: unlimited AI conversations, Biological Age and KRAFT curve analysis, personalised recommendations, full message history and priority support' },
   insights: { src: '/app/insights.webp', alt: 'Insights: weight, sleep, heart rate, nutrition and blood sugar trends from connected health data' },
 } satisfies Record<string, Shot>;
 
@@ -184,9 +186,9 @@ const GROUPS: readonly FeatureGroup[] = [
         kicker: 'BIOLOGICAL AGE SCORE',
         title: 'One number that moves when your metabolism does',
         body:
-          'The Biological Age Score is a composite wellness score derived from your lipid panel together with your age, sex, weight, height and waist. The gauge shows where you sit against your chronological age and which band you are in. It is a way to see direction over weeks and months, not a diagnosis.',
+          'The Biological Age Score is a composite wellness score. It is calculated from fasting glucose, triglycerides, HDL cholesterol and waist, together with your height, weight, age and sex. It is not a diagnosis. The gauge shows where you sit against your chronological age and which band you are in. It is a way to see direction over weeks and months.',
         points: [
-          'Four required markers; optional ones sharpen it',
+          'Needs three fasting blood markers and your waist',
           'Updates every time a required marker is logged',
           'Open the BAS report for the biomarkers behind the number',
         ],
@@ -333,9 +335,9 @@ const SUPPORT = [
   },
   {
     id: 'pro',
-    kicker: 'MEO AI PRO',
+    kicker: 'MEO PRO',
     title: 'More analysis when you want it',
-    body: 'Unlimited AI conversations, Biological Age and Kraft curve analysis, personalised recommendations, full message history and priority support.',
+    body: 'Unlimited AI conversations, Biological Age and KRAFT curve analysis, personalised recommendations, full message history and priority support.',
     shot: SHOT.pro,
   },
 ] as const;
@@ -400,7 +402,7 @@ const MEASURES = [
   { what: 'Weight and height', from: 'Smart scale, Apple Health, Health Connect or typed', why: 'BMI, daily calorie estimate and the body-composition indices.' },
   { what: 'Steps, sleep, heart rate, HRV, workouts', from: 'Apple Health or Health Connect', why: 'Context for the metabolic numbers, shown on Home and in Insights.' },
   { what: 'Meals and water', from: 'Photo or manual log', why: 'Fill the daily targets in My Plan and the calorie guide.' },
-  { what: 'Insulin (optional)', from: 'Lab report or KRAFT test', why: 'Unlocks HOMA-IR, and the KRAFT curve analysis in Meo AI Pro.' },
+  { what: 'Insulin (optional)', from: 'Lab report or KRAFT test', why: 'Unlocks HOMA-IR, and the KRAFT curve analysis in Meo Pro.' },
 ] as const;
 
 const COMPUTED = [
@@ -442,7 +444,7 @@ const APP_FAQ = [
   },
   {
     q: 'Is the Meo app free?',
-    a: 'The app is free to download on iPhone and Android, and the web app at meo.meterbolic.com uses the same account. Meo AI Pro is an in-app subscription that adds unlimited AI conversations, Biological Age and Kraft curve analysis, personalised recommendations, full message history and priority support; current prices are shown in the app. The Starter bundle in the shop includes six months of Meo AI.',
+    a: 'The app is free to download on iPhone and Android, and the web app at meo.meterbolic.com uses the same account. Meo Pro is an in-app subscription that adds unlimited AI conversations, Biological Age and KRAFT curve analysis, personalised recommendations, full message history and priority support; current prices are shown in the app. The Starter bundle in the shop includes six months of Meo AI.',
   },
   {
     q: 'Do I need the Meterbolic meter to use Meo?',
@@ -454,7 +456,23 @@ const APP_FAQ = [
   },
   {
     q: 'What is the Biological Age Score?',
-    a: 'A composite wellness score derived from your lipid panel together with your age, sex, weight, height and waist. Meo shows it on a gauge with the band you sit in and how far it is from your chronological age, and recalculates it whenever a required marker is logged. It is a way to see direction over time, not a diagnosis.',
+    a: 'The Biological Age Score is a composite wellness score. It is calculated from fasting glucose, triglycerides, HDL cholesterol and waist, together with your height, weight, age and sex. It is not a diagnosis. Meo shows it on a gauge with the band you sit in and how far it is from your chronological age, and recalculates it whenever a required marker is logged. It is a way to see direction over time.',
+  },
+  {
+    q: 'How do I calculate my biological age from a blood test?',
+    a: 'Enter or import your fasting glucose, triglycerides and HDL cholesterol from a lab report, add your waist, height and weight, and Meo AI calculates your Biological Age Score. It is a wellness score, not a diagnosis.',
+  },
+  {
+    q: 'What is metabolic age?',
+    a: 'It describes how your metabolic health compares with your calendar age. Meo AI shows it as your Biological Age Score.',
+  },
+  {
+    q: 'Can I import my lab results?',
+    a: 'Yes. Use a photo or PDF of your report, or enter the values by hand. Check the imported values and units against your report.',
+  },
+  {
+    q: 'What is KRAFT curve analysis?',
+    a: 'It is a Meo Pro analysis of your insulin response to a glucose challenge, based on the response patterns described by Dr Joseph Kraft. It uses insulin values from a lab report or a KRAFT test.',
   },
   {
     q: 'Does Meo use mmol/L or mg/dL?',
@@ -480,10 +498,10 @@ const APP_LD = {
   '@context': 'https://schema.org',
   '@type': ['SoftwareApplication', 'MobileApplication'],
   '@id': `${SITE_URL}/app#app`,
-  // Same name and bundle identifier as the store listings (and as the
-  // per-platform entities in app/layout.tsx), so this is read as one app.
-  name: 'MEO AI',
-  alternateName: ['Meo AI app', 'Meo by Meterbolic'],
+  // The one app entity for the whole site: same bundle identifier as both
+  // store listings, which are linked through installUrl and sameAs.
+  name: 'Meo AI',
+  alternateName: ['MEO AI', 'Meo AI app', 'Meo by Meterbolic'],
   identifier: 'com.meo.meterbolic',
   url: `${SITE_URL}/app`,
   description: PAGE_DESCRIPTION,
@@ -496,7 +514,7 @@ const APP_LD = {
   isAccessibleForFree: true,
   offers: [
     { '@type': 'Offer', name: 'Meo AI (free)', price: 0, priceCurrency: 'GBP', availability: 'https://schema.org/InStock', url: APP_STORE_URL },
-    { '@type': 'Offer', name: 'Meo AI Pro', category: 'subscription', description: 'In-app subscription: unlimited AI conversations, Biological Age and Kraft curve analysis, personalised recommendations, full message history, priority support. Price shown in the app.', url: MEO_APP_URL },
+    { '@type': 'Offer', name: 'Meo Pro', category: 'subscription', description: 'In-app subscription: unlimited AI conversations, Biological Age and KRAFT curve analysis, personalised recommendations, full message history, priority support. Price shown in the app.', url: MEO_APP_URL },
   ],
   featureList: [
     'Log finger-prick lipid, glucose and ketone readings',
@@ -632,9 +650,10 @@ export default function AppPage() {
               className="font-bold mb-5 leading-tight"
               style={{ color: C.fg, fontFamily: FONT_SERIF, fontSize: 'clamp(34px, 5vw, 56px)', textWrap: 'balance' }}
             >
-              Your metabolic health, measured at home and explained in plain English.
+              See your biological age score from a blood test
             </h1>
             <p className="text-lg leading-relaxed mb-7 max-w-xl" style={{ color: C.muted }}>
+              The Biological Age Score is a composite wellness score. It is calculated from fasting glucose, triglycerides, HDL cholesterol and waist, together with your height, weight, age and sex. It is not a diagnosis.
               Meo holds every reading you take: lipids, glucose, ketones, waist, weight and the data from your watch.
               It shows each one against its reference range, turns them into a Biological Age Score, and answers
               your questions with your own numbers in front of it.

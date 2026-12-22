@@ -1,6 +1,7 @@
 // /llms.txt — a short, plain-text map of the site for AI assistants and
 // answer engines (llmstxt.org convention). Generated at build time.
 import { getAllPosts } from '@/lib/blog';
+import { appFactLines } from '@/lib/appFacts';
 import { SHOP_URL, MEO_APP_URL, PORTAL_URL, APP_STORE_URL, PLAY_STORE_URL } from '@/lib/siteLinks';
 
 export const dynamic = 'force-static';
@@ -27,9 +28,10 @@ export function GET() {
     `- [Instara CGM](${BASE}/products/instara-cgm), [Wearable Ketone Sensor](${BASE}/products/wearable-ketone), [Handheld Ketone Meter](${BASE}/products/handheld-ketone): devices in development (concept previews).`,
     `- [All devices in 3D](${BASE}/devices): the whole MEO hardware line-up as interactive 3D models and studio renders, with availability.`,
     `- [Practitioner Portal](${PORTAL_URL}): for clinicians and coaches supporting Meo users.`,
-    `- [The KRAFT test](${BASE}/kraft-test): insulin response testing that can show insulin resistance years before glucose moves.`,
+    `- [The KRAFT test](${BASE}/kraft-test): insulin response testing that shows how insulin changes after a glucose drink.`,
     `- [Coaching](${BASE}/coaching): structured programmes built around weekly readings.`,
     '',
+    ...appFactLines(BASE),
     '## Key pages',
     '',
     `- [How it works](${BASE}/how-it-works): test, interpret, track.`,

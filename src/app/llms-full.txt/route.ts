@@ -1,6 +1,7 @@
 // /llms-full.txt — every blog post as Markdown in one file, so AI
 // assistants can retrieve and quote the articles without scraping HTML.
 import { getAllPosts, formatDate } from '@/lib/blog';
+import { appFactLines } from '@/lib/appFacts';
 
 export const dynamic = 'force-static';
 
@@ -13,6 +14,7 @@ export function GET() {
     '',
     `Source: ${BASE}/blog. General information, not medical advice. Meo and the Meterbolic devices are wellness and monitoring tools; they do not diagnose or treat any condition.`,
     '',
+    ...appFactLines(BASE),
   ];
   for (const p of posts) {
     parts.push(

@@ -9,7 +9,7 @@ import { C, FONT_SERIF } from '@/lib/design-tokens';
 import { Navbar, Footer } from '@/components/MarketingLandingPage';
 import { FaqSection } from '@/components/FaqSection';
 import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbLd, SITE_URL, ORG_ID } from '@/lib/seo';
+import { breadcrumbLd, SITE_URL, ORG_ID, LIPID_KIT_PRODUCT_LD } from '@/lib/seo';
 import ProductViewer3D from '@/components/ProductViewer3D';
 import { LocalPriceText, TradePriceLine } from '@/components/LocalPrice';
 import { DEVICE_PRODUCTS, getDeviceProduct } from '@/lib/deviceProducts';
@@ -44,6 +44,7 @@ export default async function DeviceProductPage({ params }: { params: Promise<{ 
       <JsonLd
         data={[
           breadcrumbLd([{ name: p.navLabel, path: `/products/${p.slug}` }]),
+          ...(p.slug === 'lipid-meter' ? [LIPID_KIT_PRODUCT_LD] : []),
           ...(p.modelSrc
             ? [
                 {

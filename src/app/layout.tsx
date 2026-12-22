@@ -35,21 +35,6 @@ export const metadata: Metadata = {
   description:
     "At-home cholesterol, glucose and insulin-response testing, interpreted by Meo AI in plain English, with a score that tracks your metabolic health over time.",
   applicationName: "Meo",
-  keywords: [
-    "at-home cholesterol test",
-    "lipid meter",
-    "metabolic health",
-    "biological age",
-    "Kraft test",
-    "Meo AI",
-    "cholesterol monitoring",
-    "longevity",
-    "heart disease",
-    "heart attack",
-    "cardiac",
-    "healthy ageing",
-    "HDL LDL TG",
-  ],
   authors: [{ name: "Meterbolic" }],
   creator: "Meterbolic",
   publisher: "Meterbolic",
@@ -133,77 +118,9 @@ const WEBSITE_LD = {
   publisher: { "@id": ORG_ID },
 };
 
-// Explicit app-identity schema — distinguishes MEO AI (this product) from
-// any unrelated third-party app that happens to share part of its name.
-// `name`/`identifier` match the real, live store listings exactly (verified
-// 2026-10-07): App Store id6762066841 ("MEO AI", bundle com.meo.meterbolic,
-// released 2026-10-02) and Play Store com.meo.meterbolic. No aggregateRating
-// or review is included — this app has none yet, and inventing one would be
-// fabricated data.
-const IOS_APP_LD = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "MEO AI",
-  operatingSystem: "iOS",
-  applicationCategory: "HealthApplication",
-  url: `${SITE_URL}`,
-  identifier: "com.meo.meterbolic",
-  installUrl: "https://apps.apple.com/gb/app/meo-ai/id6762066841",
-  author: { "@type": "Organization", "@id": ORG_ID, name: "Meterbolic Health Ltd" },
-  publisher: { "@type": "Organization", "@id": ORG_ID, name: "Meterbolic Health Ltd" },
-  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
-};
-
-const ANDROID_APP_LD = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "MEO AI",
-  operatingSystem: "ANDROID",
-  applicationCategory: "HealthApplication",
-  url: `${SITE_URL}`,
-  identifier: "com.meo.meterbolic",
-  installUrl:
-    "https://play.google.com/store/apps/details?id=com.meo.meterbolic&hl=en_GB",
-  author: { "@type": "Organization", "@id": ORG_ID, name: "Meterbolic Health Ltd" },
-  publisher: { "@type": "Organization", "@id": ORG_ID, name: "Meterbolic Health Ltd" },
-  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
-};
-
-const PRODUCT_LD = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: "Metabolic Health Cholesterol Tracker",
-  description:
-    "6 months of Meo AI + Digital Lipid Meter (bundled free) + The Thin Book of Fat by Marina Young. At-home cholesterol monitoring with AI-powered interpretation, a Biological Age Score, and a free retest at 6 months.",
-  image: [`${SITE_URL}/lipid-meter.png`],
-  brand: { "@type": "Brand", name: "Meo" },
-  manufacturer: { "@id": ORG_ID },
-  category: "Health & Wellness Monitoring Tools",
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "GBP",
-    price: "149.00",
-    availability: "https://schema.org/InStock",
-    // Purchasing lives on the Shopify store (moved 2026-12-02); this is the
-    // same 5-in-1 kit at the same £149, so the Offer points at that listing.
-    url: "https://shop.meterbolic.com/products/5-in-1-home-cholesterol-lipid-test-kit",
-    shippingDetails: {
-      "@type": "OfferShippingDetails",
-      shippingRate: {
-        "@type": "MonetaryAmount",
-        value: "0",
-        currency: "GBP",
-      },
-      shippingDestination: [
-        { "@type": "DefinedRegion", addressCountry: "GB" },
-        { "@type": "DefinedRegion", addressCountry: "US" },
-        { "@type": "DefinedRegion", addressCountry: "CA" },
-        { "@type": "DefinedRegion", addressCountry: "AU" },
-      ],
-    },
-  },
-};
-
+// The app (SoftwareApplication) is declared once on /app and the lipid kit
+// (Product) on /products/lipid-meter. Only the Organization and the WebSite
+// belong on every page.
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -319,18 +236,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_LD) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_LD) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(IOS_APP_LD) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ANDROID_APP_LD) }}
         />
       </head>
       <body

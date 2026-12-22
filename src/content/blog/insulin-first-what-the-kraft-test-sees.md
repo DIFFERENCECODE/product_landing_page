@@ -12,7 +12,7 @@ takeaways:
   - A 2016 re-analysis of his database found most people with normal glucose tolerance still showed a hyperinsulinaemic pattern.
   - The KRAFT test is a supervised one-off; the weekly triglyceride-to-HDL ratio is the between-tests proxy you can track at home.
 faq:
-  - q: What is the Kraft test?
+  - q: What is the KRAFT test?
     a: An oral glucose tolerance test with insulin measured at each timed blood draw, not just glucose. The shape of the resulting insulin curve is classified against the five patterns Dr Joseph Kraft described.
   - q: What are the Kraft patterns?
     a: Pattern I is a normal, prompt insulin response that returns to baseline within two to three hours. Patterns II to IV show rising degrees of hyperinsulinaemia, often with normal glucose, and Pattern V is a low, flat response indicating insulin deficiency.
@@ -20,7 +20,7 @@ faq:
     a: Yes. HbA1c reflects average glucose, and the pancreas can hold glucose in range for years by producing more insulin. That compensation is exactly what a Kraft-style test is designed to reveal.
   - q: How is the KRAFT test different from a fasting insulin test?
     a: A fasting insulin is a single point. The Kraft curve shows how insulin behaves over several hours after a glucose load, which is where the early patterns appear.
-  - q: Can I get a Kraft test on the NHS?
+  - q: Can I get a KRAFT test on the NHS?
     a: Not routinely; standard NHS testing measures glucose and HbA1c rather than insulin. Meterbolic offers a supervised KRAFT test, explained by a clinician, as a one-off investigation.
 ---
 

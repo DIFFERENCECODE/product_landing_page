@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
 
-const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://shop.meterbolic.com';
+const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://meterbolic.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   // Public, indexable routes only. /admin, /chat, /auth-callback,
   // /profile, /personalize, /activity, /checkout/success are
-  // disallowed in robots.ts and intentionally absent here.
+  // disallowed in robots.ts and intentionally absent here; /pricing and
+  // /checkout are noindex, so they are left out too.
   const routes: Array<{ path: string; freq: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }> = [
     { path: '/',                freq: 'weekly',  priority: 1.0 },
     { path: '/about',           freq: 'monthly', priority: 0.7 },
@@ -45,8 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/research',        freq: 'monthly', priority: 0.6 },
     { path: '/quiz',            freq: 'monthly', priority: 0.6 },
     { path: '/blog',            freq: 'daily',   priority: 0.8 },
-    { path: '/pricing',         freq: 'monthly', priority: 0.7 },
-    { path: '/checkout',        freq: 'monthly', priority: 0.7 },
     // Trust hub — higher priority than the legal pages: it is a
     // destination we actively want found, not a compliance footnote.
     { path: '/trust',           freq: 'monthly', priority: 0.6 },
@@ -56,7 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const pages = routes.map((r) => ({
     url: `${BASE}${r.path}`,
-    lastModified: now,
+    // No lastModified: these pages carry no real edit date, and stamping
+    // the build time on all of them tells crawlers nothing.
     changeFrequency: r.freq,
     priority: r.priority,
   }));
