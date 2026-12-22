@@ -6,8 +6,23 @@ const nextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 
-  // No redirects.
-  //
+  // Redirects for old addresses only: pages that no longer exist but that
+  // Search Console still reports as 404 (2026-12-22). None of the sources
+  // is a current page, so none of these can loop. Do not add a redirect
+  // between two live pages here; see the /coaching note below.
+  async redirects() {
+    return [
+      { source: '/home', destination: '/', permanent: true },
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/privacy.html', destination: '/privacy', permanent: true },
+      { source: '/terms.html', destination: '/terms', permanent: true },
+      { source: '/quiz.html', destination: '/quiz', permanent: true },
+      { source: '/what-is-a-kraft-test', destination: '/kraft-test', permanent: true },
+      { source: '/who-was-dr-joseph-kraft', destination: '/blog/insulin-first-what-the-kraft-test-sees', permanent: true },
+      { source: '/gabor-erdosi', destination: '/about', permanent: true },
+    ];
+  },
+
   // There WAS a permanent `/coaching → /eos` here (2026-08-06). It has
   // been removed: /coaching is the canonical coaching page again, and
   // /eos now serves the same page as a partner-brand alias with a
